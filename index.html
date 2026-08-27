@@ -3,170 +3,252 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kazi Imtiaz Hossain | Full-Stack & Systems Engineer Portfolio</title>
-  <meta name="description" content="Portfolio of Kazi Imtiaz Hossain (@kazi343534) - Full-Stack Developer, Systems Programmer (C++17/macOS Mach Kernel), Flutter Mobile Engineer, and AI Applications Builder.">
-  <meta name="keywords" content="Kazi Imtiaz Hossain, kazi343534, Full-Stack Developer, Flutter, Dart, C++, macOS Kernel, Python, Node.js, AI, PostGIS, DeepSeek">
+  <title>Kazi Imtiaz Hossain | Full-Stack & Systems Engineer</title>
+  <meta name="description" content="Official portfolio of Kazi Imtiaz Hossain (@kazi343534) - Full-Stack Developer, Systems Programmer (C++17/macOS Mach Kernel), Flutter Mobile Engineer, and AI Applications Architect.">
+  <meta name="keywords" content="Kazi Imtiaz Hossain, kazi343534, Full-Stack Developer, Flutter, Dart, C++, macOS Mach Kernel, Python, Node.js, PostGIS, DeepSeek, Systems Engineering">
   <meta name="author" content="Kazi Imtiaz Hossain">
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kazi Imtiaz Hossain | Full-Stack & Systems Engineer">
-  <meta property="og:description" content="Explore projects in Flutter B2B Marketplace, C++17 macOS Kernel Optimizer, Chrome Extensions, IPTV HLS Streaming, and AI Support Bots.">
+  <meta property="og:description" content="Explore live projects in Flutter B2B Marketplace, C++17 macOS Kernel Optimizer, Chrome MV3 Extensions, IPTV HLS Streaming, and Agentic AI Support Systems.">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/208287068?v=4">
+  <meta property="og:url" content="https://kazi343534.github.io/kazi-developer-portfolio/">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <!-- Ambient background glow elements -->
-  <div class="glow-sphere sphere-1"></div>
-  <div class="glow-sphere sphere-2"></div>
-  <div class="glow-sphere sphere-3"></div>
-  <div class="grid-overlay"></div>
+<body class="theme-dark">
 
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-bracket">&lt;</span><span class="logo-name">Kazi</span><span class="logo-accent">.Dev</span><span class="logo-bracket">/&gt;</span>
+  <!-- Scroll Progress Indicator Bar -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- Custom Glowing Cursor (Desktop) -->
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+  <!-- Interactive Background Canvas (Neural / Constellation Grid) -->
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="glow-orb orb-cyan"></div>
+  <div class="glow-orb orb-purple"></div>
+  <div class="glow-orb orb-emerald"></div>
+  <div class="cyber-grid-overlay"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- TOP ANNOUNCEMENT BANNER -->
+  <div class="top-banner">
+    <div class="top-banner-inner">
+      <span class="pulse-badge"><span class="pulse-dot"></span> LIVE PORTFOLIO</span>
+      <span class="banner-text">Connecting low-level kernel systems with modern mobile & cloud architectures.</span>
+      <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="banner-link">
+        GitHub Profile <i class="fa-solid fa-arrow-right"></i>
       </a>
-
-      <div class="nav-links" id="nav-links">
-        <a href="#about" class="nav-link"><i class="fa-solid fa-user"></i> About</a>
-        <a href="#projects" class="nav-link"><i class="fa-solid fa-code-fork"></i> Projects <span class="badge-count">5</span></a>
-        <a href="#skills" class="nav-link"><i class="fa-solid fa-layer-group"></i> Skills Matrix</a>
-        <a href="#interactive-lab" class="nav-link"><i class="fa-solid fa-flask-vial"></i> Live Labs</a>
-        <a href="#github-stats" class="nav-link"><i class="fa-brands fa-github"></i> GitHub Sync</a>
-        <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
-      </div>
-
-      <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle dark/light theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-        <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline nav-github-btn">
-          <i class="fa-brands fa-github"></i> @kazi343534
-        </a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open mobile menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
     </div>
-  </nav>
+  </div>
 
-  <!-- Main Content Wrapper -->
+  <!-- NAVIGATION BAR -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#hero" class="nav-logo" aria-label="Home">
+          <span class="logo-sym">&lt;</span>
+          <span class="logo-text">Kazi</span><span class="logo-accent">.Dev</span>
+          <span class="logo-sym">/&gt;</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#about" class="nav-link"><i class="fa-solid fa-id-card"></i> About</a>
+          <a href="#projects" class="nav-link"><i class="fa-solid fa-code-branch"></i> Projects <span class="nav-count-badge">5</span></a>
+          <a href="#skills" class="nav-link"><i class="fa-solid fa-layer-group"></i> Skills</a>
+          <a href="#interactive-lab" class="nav-link"><i class="fa-solid fa-flask-vial"></i> Live Labs <span class="lab-pill-live">3 Labs</span></a>
+          <a href="#github-stats" class="nav-link"><i class="fa-brands fa-github"></i> GitHub Sync</a>
+          <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <!-- Audio Feedback Toggle -->
+          <button id="sound-toggle" class="icon-btn" title="Toggle Sound Feedback (M)" aria-label="Toggle UI Sound">
+            <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button id="theme-toggle" class="icon-btn" title="Toggle Theme (T)" aria-label="Toggle Light/Dark Theme">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+
+          <!-- GitHub Profile CTA -->
+          <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline nav-github-btn">
+            <i class="fa-brands fa-github"></i> <span>@kazi343534</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Open mobile menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
   <main class="main-content">
 
-    <!-- HERO SECTION -->
+    <!-- ================================================================= -->
+    <!-- 1. HERO SECTION -->
+    <!-- ================================================================= -->
     <section class="hero-section" id="hero">
       <div class="hero-container">
         
+        <!-- Left Hero Column -->
         <div class="hero-content">
           <div class="status-pill">
-            <span class="status-dot"></span>
+            <span class="status-radar"></span>
             <span class="status-text">Available for Full-Stack, Mobile & Systems Roles</span>
           </div>
 
           <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text">Kazi Imtiaz Hossain</span>
+            Architecting <span class="shimmer-text">High-Performance</span> Systems & Intuitive Apps
           </h1>
 
-          <div class="typing-container">
-            <span class="typing-prefix">Specialized in </span>
+          <div class="hero-subheading">
+            <span class="typing-intro">Specialized in: </span>
             <span class="typing-text" id="typing-text"></span>
             <span class="typing-cursor">|</span>
           </div>
 
           <p class="hero-bio">
-            Passionate software engineer building resilient full-stack systems, cross-platform mobile apps (Flutter), low-level macOS kernel resource optimizers (C++17), and agentic AI solutions. Focused on high-performance architectures, spatial computing, and intuitive user experiences.
+            I build resilient full-stack systems, cross-platform mobile apps (<strong>Flutter</strong>), low-level macOS Mach kernel optimizers (<strong>C++17</strong>), and agentic AI pipelines. Bridging hardware-level efficiency with modern cloud and spatial computing.
           </p>
 
+          <!-- Hero Action Group -->
           <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn btn-primary btn-glow">
               <i class="fa-solid fa-rocket"></i> Explore Projects
             </a>
-            <a href="#skills" class="btn btn-secondary">
-              <i class="fa-solid fa-brain"></i> Skills & Knowledge
+            <a href="#interactive-lab" class="btn btn-secondary">
+              <i class="fa-solid fa-flask"></i> Interactive Labs
             </a>
-            <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <i class="fa-brands fa-github"></i> GitHub Profile
-            </a>
+            <button class="btn btn-outline" onclick="window.copyToClipboard('https://github.com/kazi343534', 'GitHub Profile Link copied!')">
+              <i class="fa-solid fa-share-nodes"></i> Share Profile
+            </button>
           </div>
 
-          <!-- Quick Metrics Bar -->
+          <!-- Quick Metrics Ribbon -->
           <div class="quick-metrics">
             <div class="metric-card">
-              <div class="metric-value" id="metric-repos">5</div>
-              <div class="metric-label">Production Repos</div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="metric-repos">5</span>
+                <span class="metric-plus">+</span>
+              </div>
+              <div class="metric-label">Engineered Repositories</div>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
-              <div class="metric-value">6+</div>
-              <div class="metric-label">Languages (C++, Dart, JS/TS, Python)</div>
+              <div class="metric-value-row">
+                <span class="metric-value">6</span>
+                <span class="metric-plus">+</span>
+              </div>
+              <div class="metric-label">Languages (C++, Dart, TS, Python)</div>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
-              <div class="metric-value">100%</div>
-              <div class="metric-label">Real Kernel & Live APIs</div>
+              <div class="metric-value-row">
+                <span class="metric-value">100</span>
+                <span class="metric-plus">%</span>
+              </div>
+              <div class="metric-label">Live Code & Kernel Heuristics</div>
             </div>
           </div>
         </div>
 
+        <!-- Right Hero Column: 3D Holographic Card & Shell Terminal -->
         <div class="hero-visual">
-          <div class="profile-card-3d">
+          <div class="profile-card-3d" id="profile-card-3d">
+            <div class="card-glare" id="card-glare"></div>
             <div class="profile-card-inner">
-              <div class="profile-avatar-container">
-                <img src="https://avatars.githubusercontent.com/u/208287068?v=4" alt="Kazi Imtiaz Hossain" class="profile-avatar" id="profile-avatar" onerror="this.src='https://images.unsplash.com/photo-1534972195531-a756b1129f63?w=400&auto=format&fit=crop&q=80'">
-                <div class="avatar-badge" title="Active GitHub Developer">
-                  <i class="fa-solid fa-code"></i>
+              
+              <!-- Profile Card Header -->
+              <div class="profile-card-top">
+                <div class="avatar-wrapper">
+                  <img src="https://avatars.githubusercontent.com/u/208287068?v=4" alt="Kazi Imtiaz Hossain" class="profile-avatar" id="profile-avatar" onerror="this.src='https://images.unsplash.com/photo-1534972195531-a756b1129f63?w=400&auto=format&fit=crop&q=80'">
+                  <div class="avatar-ring-glow"></div>
+                  <span class="avatar-status-badge" title="Active GitHub Dev"><i class="fa-solid fa-code"></i></span>
+                </div>
+
+                <div class="profile-meta">
+                  <h2 class="profile-name">Kazi Imtiaz Hossain</h2>
+                  <div class="profile-sub">
+                    <span class="role-tag">NSU CSE</span>
+                    <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="profile-handle">
+                      <i class="fa-brands fa-github"></i> @kazi343534
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <div class="profile-info-header">
-                <h2 class="profile-name">Kazi Imtiaz Hossain</h2>
-                <div class="profile-handle">
-                  <i class="fa-brands fa-github"></i> <a href="https://github.com/kazi343534" target="_blank">@kazi343534</a>
-                </div>
-                <div class="profile-tags">
-                  <span class="tag tag-accent">Full-Stack</span>
-                  <span class="tag tag-blue">Systems C++</span>
-                  <span class="tag tag-emerald">Flutter Mobile</span>
-                  <span class="tag tag-purple">AI / LLM</span>
-                </div>
+              <!-- Tech Pills Row -->
+              <div class="profile-tags-row">
+                <span class="tag tag-accent"><i class="fa-solid fa-bolt"></i> Full-Stack</span>
+                <span class="tag tag-blue"><i class="fa-solid fa-microchip"></i> C++17 Kernel</span>
+                <span class="tag tag-emerald"><i class="fa-solid fa-mobile-screen"></i> Flutter 3.47</span>
+                <span class="tag tag-purple"><i class="fa-solid fa-brain"></i> DeepSeek AI</span>
               </div>
 
-              <!-- Mini Terminal Widget in Card -->
-              <div class="card-terminal">
+              <!-- Interactive Terminal Component -->
+              <div class="card-terminal" id="hero-terminal">
                 <div class="terminal-header">
                   <div class="term-dots">
                     <span class="dot dot-red"></span>
                     <span class="dot dot-yellow"></span>
                     <span class="dot dot-green"></span>
                   </div>
-                  <span class="term-title">kazi@apple-silicon ~ %</span>
+                  <span class="term-title"><i class="fa-solid fa-terminal"></i> kazi@macos-silicon ~ (zsh)</span>
+                  <button class="term-btn-action" title="Clear Terminal" onclick="window.clearTerminal()"><i class="fa-solid fa-trash-can"></i></button>
                 </div>
-                <div class="terminal-body">
-                  <p><span class="term-prompt">$</span> agy whoami</p>
-                  <p class="term-out">» Kazi Imtiaz Hossain (NSU CSE)</p>
-                  <p><span class="term-prompt">$</span> agy skills --top</p>
-                  <p class="term-out-accent">» Flutter, C++17, Node/PostGIS, Mach Kernel, AI</p>
-                  <p><span class="term-prompt">$</span> agy status</p>
-                  <p class="term-out-success">● Ready to collaborate on groundbreaking tech</p>
+                
+                <div class="terminal-body" id="term-output">
+                  <div class="term-line"><span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">agy whoami</span></div>
+                  <div class="term-res">» Kazi Imtiaz Hossain [Full-Stack & Systems Engineer]</div>
+                  <div class="term-line"><span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">agy status</span></div>
+                  <div class="term-res-success">● Ready for high-impact software engineering roles</div>
+                  <div class="term-line"><span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">help</span> (type commands below)</div>
+                </div>
+
+                <!-- Interactive Terminal Input -->
+                <div class="terminal-input-row">
+                  <span class="term-prompt">$</span>
+                  <input type="text" id="term-input" placeholder="Type 'projects', 'skills', 'lab', 'contact'..." autocomplete="off" spellcheck="false">
+                  <button id="term-send-btn" class="term-send-btn" title="Run Command"><i class="fa-solid fa-play"></i></button>
+                </div>
+
+                <!-- Terminal Quick Command Chips -->
+                <div class="term-chips">
+                  <button class="chip" onclick="window.runTerminalCommand('projects')">projects</button>
+                  <button class="chip" onclick="window.runTerminalCommand('skills')">skills</button>
+                  <button class="chip" onclick="window.runTerminalCommand('optimizer')">optimizer</button>
+                  <button class="chip" onclick="window.runTerminalCommand('contact')">contact</button>
+                  <button class="chip" onclick="window.runTerminalCommand('clear')">clear</button>
                 </div>
               </div>
 
+              <!-- Profile Card Footer Actions -->
               <div class="profile-card-footer">
                 <a href="#contact" class="btn btn-sm btn-primary full-width">
-                  <i class="fa-solid fa-handshake"></i> Let's Connect
+                  <i class="fa-solid fa-paper-plane"></i> Get In Touch
                 </a>
               </div>
+
             </div>
           </div>
         </div>
@@ -174,144 +256,486 @@
       </div>
     </section>
 
-    <!-- LIVE GITHUB STATS BAR -->
+    <!-- ================================================================= -->
+    <!-- 2. REAL-TIME GITHUB DASHBOARD BANNER -->
+    <!-- ================================================================= -->
     <section class="github-bar-section" id="github-stats">
       <div class="section-container">
-        <div class="github-banner-card">
+        <div class="github-banner-card glass-panel">
+          
           <div class="github-banner-header">
             <div class="gh-sync-left">
-              <i class="fa-brands fa-github gh-large-icon"></i>
+              <div class="gh-icon-box">
+                <i class="fa-brands fa-github gh-large-icon"></i>
+              </div>
               <div>
-                <h3>GitHub Repositories & Real-Time Sync</h3>
-                <p class="text-muted">Live data sourced directly from <a href="https://github.com/kazi343534" target="_blank" class="link-styled">github.com/kazi343534</a></p>
+                <h3 class="gh-card-title">GitHub Real-Time Telemetry</h3>
+                <p class="text-muted">Live synchronization with <a href="https://github.com/kazi343534" target="_blank" class="link-styled">@kazi343534</a></p>
               </div>
             </div>
+            
             <div class="gh-sync-badge">
               <span class="pulse-icon"></span>
-              <span id="sync-status">Connected to GitHub API</span>
+              <span id="sync-status">Connected to GitHub REST API</span>
             </div>
           </div>
 
           <div class="github-stats-grid" id="github-stats-grid">
             <div class="gh-stat-item">
-              <div class="stat-icon"><i class="fa-solid fa-code-branch"></i></div>
+              <div class="stat-icon-wrapper cyan"><i class="fa-solid fa-code-fork"></i></div>
               <div class="stat-meta">
                 <span class="stat-num" id="stat-public-repos">5</span>
-                <span class="stat-desc">Public Repos</span>
+                <span class="stat-desc">Public Repositories</span>
               </div>
             </div>
+
             <div class="gh-stat-item">
-              <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="stat-icon-wrapper indigo"><i class="fa-solid fa-cubes"></i></div>
               <div class="stat-meta">
                 <span class="stat-num">5</span>
-                <span class="stat-desc">Primary Domains</span>
+                <span class="stat-desc">Architectural Domains</span>
               </div>
             </div>
+
             <div class="gh-stat-item">
-              <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="stat-icon-wrapper emerald"><i class="fa-solid fa-users"></i></div>
               <div class="stat-meta">
                 <span class="stat-num" id="stat-followers">2</span>
-                <span class="stat-desc">Followers</span>
+                <span class="stat-desc">Community Followers</span>
               </div>
             </div>
+
             <div class="gh-stat-item">
-              <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+              <div class="stat-icon-wrapper purple"><i class="fa-solid fa-bolt"></i></div>
               <div class="stat-meta">
-                <span class="stat-num">Active</span>
-                <span class="stat-desc">Recent Commits</span>
+                <span class="stat-num">Production</span>
+                <span class="stat-desc">Continuous Delivery</span>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- ================================================================= -->
+    <!-- 3. ABOUT SECTION -->
+    <!-- ================================================================= -->
     <section class="about-section" id="about">
       <div class="section-container">
+        
         <div class="section-header">
-          <span class="section-subtitle">BACKGROUND & PHILOSOPHY</span>
-          <h2 class="section-title">Bridging Low-Level Systems & Modern Full-Stack</h2>
+          <span class="section-subtitle">ENGINEERING IDENTITY</span>
+          <h2 class="section-title">Where Low-Level Precision Meets Modern Scalability</h2>
           <div class="title-underline"></div>
         </div>
 
         <div class="about-grid">
-          <div class="about-card glass-panel">
-            <div class="about-icon"><i class="fa-solid fa-microchip"></i></div>
-            <h3>Systems & Kernel Engineering</h3>
-            <p>
-              Deep curiosity for operating system internals, Apple Silicon Mach kernel structures, process lifecycle heuristics, and safe dynamic scheduling without compromising platform stability.
+          
+          <div class="about-card glass-panel" data-tilt>
+            <div class="card-glow-hover"></div>
+            <div class="about-icon-wrapper accent-cyan">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3 class="about-card-title">Systems & Kernel Engineering</h3>
+            <p class="about-card-text">
+              Passionate about operating systems internals, Apple Silicon Mach kernel structures, POSIX scheduling, and designing race-condition-immune (TOCTOU) system daemons in <strong>C++17</strong>.
             </p>
+            <div class="about-footer-tags">
+              <span class="tag">Mach Kernel</span>
+              <span class="tag">libproc</span>
+              <span class="tag">POSIX</span>
+            </div>
           </div>
 
-          <div class="about-card glass-panel">
-            <div class="about-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-            <h3>B2B & Mobile Architectures</h3>
-            <p>
-              Crafting end-to-end commerce ecosystems with Flutter, PostGIS geospatial queries, real-time OTP/QR verification, and resilient Node.js microservices for multi-stakeholder marketplaces.
+          <div class="about-card glass-panel" data-tilt>
+            <div class="card-glow-hover"></div>
+            <div class="about-icon-wrapper accent-indigo">
+              <i class="fa-solid fa-mobile-screen"></i>
+            </div>
+            <h3 class="about-card-title">Mobile & Distributed Backends</h3>
+            <p class="about-card-text">
+              Architecting multi-stakeholder B2B marketplaces using <strong>Flutter</strong>, PostGIS 10km spatial indexing, fault-tolerant Node.js microservices, and cryptographically verified OTP/QR delivery protocols.
             </p>
+            <div class="about-footer-tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">PostGIS</span>
+              <span class="tag">Node.js</span>
+            </div>
           </div>
 
-          <div class="about-card glass-panel">
-            <div class="about-icon"><i class="fa-solid fa-robot"></i></div>
-            <h3>Applied AI & Agentic LLMs</h3>
-            <p>
-              Integrating DeepSeek and OpenRouter models with custom intent classification, tool-calling pipelines, automated bulk ordering, and empathetic conversational UI workflows.
+          <div class="about-card glass-panel" data-tilt>
+            <div class="card-glow-hover"></div>
+            <div class="about-icon-wrapper accent-purple">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="about-card-title">Applied AI & Agentic LLMs</h3>
+            <p class="about-card-text">
+              Integrating DeepSeek and OpenRouter models with custom natural language intent classification, automated catalog extraction, and empathetic mental health conversational engines.
             </p>
+            <div class="about-footer-tags">
+              <span class="tag">DeepSeek</span>
+              <span class="tag">OpenRouter</span>
+              <span class="tag">Tool-Calling</span>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS SHOWCASE SECTION -->
+    <!-- ================================================================= -->
+    <!-- 4. FEATURED PROJECTS SHOWCASE -->
+    <!-- ================================================================= -->
     <section class="projects-section" id="projects">
       <div class="section-container">
         
         <div class="section-header">
-          <span class="section-subtitle">PORTFOLIO WORK</span>
-          <h2 class="section-title">Featured Projects & Repositories</h2>
+          <span class="section-subtitle">PRODUCTION REPOSITORIES</span>
+          <h2 class="section-title">Featured Projects & Systems</h2>
           <p class="section-description">
-            Explore all production and course projects directly linked to my GitHub profile. Each project reflects concrete engineering challenges solved and advanced skills mastered.
+            Explore 5 open-source production and systems projects. Filter by domain or click any project to view its deep architectural breakdown.
           </p>
           <div class="title-underline"></div>
         </div>
 
-        <!-- Project Category Filters -->
-        <div class="filters-container">
-          <button class="filter-btn active" data-filter="all">
-            <i class="fa-solid fa-border-all"></i> All Projects (5)
-          </button>
-          <button class="filter-btn" data-filter="mobile-fullstack">
-            <i class="fa-solid fa-mobile-screen"></i> Mobile & Full-Stack
-          </button>
-          <button class="filter-btn" data-filter="systems">
-            <i class="fa-solid fa-terminal"></i> Systems & C++
-          </button>
-          <button class="filter-btn" data-filter="ai-ml">
-            <i class="fa-solid fa-brain"></i> AI & Chatbots
-          </button>
-          <button class="filter-btn" data-filter="web-ext">
-            <i class="fa-solid fa-globe"></i> Web & Extensions
-          </button>
+        <!-- Filter and Search Bar -->
+        <div class="project-toolbar">
+          <div class="filters-container">
+            <button class="filter-btn active" data-filter="all">
+              <i class="fa-solid fa-border-all"></i> All Projects (5)
+            </button>
+            <button class="filter-btn" data-filter="mobile-fullstack">
+              <i class="fa-solid fa-mobile-screen"></i> Mobile & Full-Stack
+            </button>
+            <button class="filter-btn" data-filter="systems">
+              <i class="fa-solid fa-microchip"></i> Systems & C++
+            </button>
+            <button class="filter-btn" data-filter="ai-ml">
+              <i class="fa-solid fa-brain"></i> AI & Chatbots
+            </button>
+            <button class="filter-btn" data-filter="web-ext">
+              <i class="fa-solid fa-globe"></i> Web & Extensions
+            </button>
+          </div>
+
+          <div class="project-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="project-search-input" placeholder="Search by name, technology or feature..." autocomplete="off">
+          </div>
         </div>
 
-        <!-- Projects Grid -->
+        <!-- Dynamic Projects Grid -->
         <div class="projects-grid" id="projects-grid">
-          <!-- Dynamic Project Cards rendered via JS -->
+          <!-- Populated by app.js -->
         </div>
 
       </div>
     </section>
 
-    <!-- SKILLS MATRIX SECTION -->
+    <!-- ================================================================= -->
+    <!-- 5. INTERACTIVE ENGINEERING LABS (3 LIVE SIMULATORS) -->
+    <!-- ================================================================= -->
+    <section class="labs-section" id="interactive-lab">
+      <div class="section-container">
+        
+        <div class="section-header">
+          <span class="section-subtitle">LIVE CODEPLAY & SIMULATORS</span>
+          <h2 class="section-title">Interactive Engineering Labs</h2>
+          <p class="section-description">
+            Interact with live algorithms, kernel scoring models, spatial PostGIS engines, and empathetic UI visualizers.
+          </p>
+          <div class="title-underline"></div>
+        </div>
+
+        <!-- Labs Navigation Tabs -->
+        <div class="labs-tab-nav">
+          <button class="lab-tab-btn active" data-lab="optimizer">
+            <i class="fa-solid fa-microchip"></i> Lab 1: macOS Process Optimizer (C++17)
+          </button>
+          <button class="lab-tab-btn" data-lab="spatial">
+            <i class="fa-solid fa-location-crosshairs"></i> Lab 2: TradeLink PostGIS Spatial Radar & AI Dispatch
+          </button>
+          <button class="lab-tab-btn" data-lab="breathing">
+            <i class="fa-solid fa-heart-pulse"></i> Lab 3: Mindfulness Breathing Visualizer
+          </button>
+        </div>
+
+        <!-- LAB PANELS CONTAINER -->
+        <div class="labs-display-wrapper">
+          
+          <!-- LAB 1: macOS Kernel Optimizer Simulator -->
+          <div class="lab-panel active" id="panel-lab-optimizer">
+            <div class="lab-card glass-panel">
+              <div class="lab-card-header">
+                <div>
+                  <div class="lab-badge"><i class="fa-solid fa-terminal"></i> Kernel Scoring Simulation</div>
+                  <h3 class="lab-title">macOS Dual-Score Process Optimizer</h3>
+                  <p class="text-muted">Direct mathematical replica of the scoring heuristic in <code>smart_cpu_optimizations_macos</code>.</p>
+                </div>
+                
+                <!-- Quick Presets -->
+                <div class="lab-preset-group">
+                  <span class="preset-label">Presets:</span>
+                  <button class="preset-btn" onclick="window.applyOptimizerPreset('chrome')">Chrome Spike (82%)</button>
+                  <button class="preset-btn" onclick="window.applyOptimizerPreset('xcode')">Xcode Build (95%)</button>
+                  <button class="preset-btn" onclick="window.applyOptimizerPreset('daemon')">Kernel Daemon (PID 1)</button>
+                  <button class="preset-btn" onclick="window.applyOptimizerPreset('idle')">Idle Background</button>
+                </div>
+              </div>
+
+              <div class="lab-body-optimizer">
+                
+                <div class="optimizer-controls-col">
+                  <div class="control-group">
+                    <div class="label-row">
+                      <label for="sim-cpu"><i class="fa-solid fa-gauge-high"></i> Process CPU Load</label>
+                      <span id="val-cpu" class="slider-val-badge">78%</span>
+                    </div>
+                    <input type="range" id="sim-cpu" min="0" max="100" value="78" class="custom-range range-cyan">
+                  </div>
+
+                  <div class="control-group">
+                    <div class="label-row">
+                      <label for="sim-mem"><i class="fa-solid fa-memory"></i> Memory Footprint (RSS)</label>
+                      <span id="val-mem" class="slider-val-badge">42%</span>
+                    </div>
+                    <input type="range" id="sim-mem" min="0" max="100" value="42" class="custom-range range-indigo">
+                  </div>
+
+                  <div class="control-group">
+                    <label for="sim-importance"><i class="fa-solid fa-shield-halved"></i> Process Category & Importance</label>
+                    <select id="sim-importance" class="custom-select">
+                      <option value="10">User Background Application (Importance: 10)</option>
+                      <option value="40">Active Foreground App (Importance: 40)</option>
+                      <option value="80">Elevated System Utility (Importance: 80)</option>
+                      <option value="100">macOS Protected Kernel Daemon (Importance: 100 - Immune)</option>
+                    </select>
+                  </div>
+
+                  <div class="formula-box">
+                    <div class="formula-title"><i class="fa-solid fa-calculator"></i> Kernel Heuristic Formulas</div>
+                    <code>ResourceScore = 0.55×CPU + 0.30×MEM + 0.15×State</code>
+                    <code>ActionPriority = ResourceScore × (1 - Importance/100)</code>
+                  </div>
+                </div>
+
+                <div class="optimizer-results-col">
+                  
+                  <div class="score-cards-grid">
+                    <div class="score-tile">
+                      <span class="score-title">Resource Score</span>
+                      <span class="score-val" id="calc-resource">58.5</span>
+                      <span class="score-sub">0 - 100 scale</span>
+                    </div>
+
+                    <div class="score-tile highlight">
+                      <span class="score-title">Action Priority</span>
+                      <span class="score-val" id="calc-action">52.6</span>
+                      <span class="score-sub">Threshold ≥ 45</span>
+                    </div>
+
+                    <div class="score-tile">
+                      <span class="score-title">Optimizer Verdict</span>
+                      <span class="score-verdict-badge" id="calc-verdict">RENICE REQUIRED</span>
+                      <span class="score-sub" id="calc-subverdict">Target nice +2</span>
+                    </div>
+                  </div>
+
+                  <div class="sim-action-btn-row">
+                    <button id="btn-run-sim-action" class="btn btn-primary btn-glow full-width">
+                      <i class="fa-solid fa-play"></i> Execute Simulated Renice Step & Validate TOCTOU
+                    </button>
+                  </div>
+
+                  <div class="optimizer-terminal">
+                    <div class="opt-term-header">
+                      <span><i class="fa-solid fa-terminal"></i> Optimizer Kernel Stream Log</span>
+                      <button class="chip chip-sm" onclick="window.clearOptimizerLog()">Clear</button>
+                    </div>
+                    <div id="sim-log-terminal" class="sim-log-content">
+                      &gt; [INIT] Mach kernel telemetric listener active.<br>
+                      &gt; [READY] Adjust sliders or click preset buttons to inspect real-time heuristic scoring.
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 2: TradeLink PostGIS Spatial Radar & AI Dispatcher (NEW) -->
+          <div class="lab-panel" id="panel-lab-spatial">
+            <div class="lab-card glass-panel">
+              <div class="lab-card-header">
+                <div>
+                  <div class="lab-badge"><i class="fa-solid fa-location-dot"></i> Spatial PostGIS Engine</div>
+                  <h3 class="lab-title">TradeLink 10km Spatial Matching & LLM Dispatcher</h3>
+                  <p class="text-muted">Simulate geospatial merchant-supplier discovery and DeepSeek natural language bulk order parsing.</p>
+                </div>
+              </div>
+
+              <div class="lab-body-spatial">
+                
+                <!-- Left: Interactive Spatial Radar Canvas -->
+                <div class="spatial-radar-col">
+                  <div class="radar-header">
+                    <span><i class="fa-solid fa-radar"></i> PostGIS 10km Radius Radar (Dhaka Hub)</span>
+                    <span class="radar-hint">Click radar to reposition Retail Merchant</span>
+                  </div>
+
+                  <div class="radar-canvas-container">
+                    <canvas id="spatial-canvas" width="400" height="340"></canvas>
+                    <div class="radar-legend">
+                      <span><span class="legend-dot merchant"></span> Merchant (You)</span>
+                      <span><span class="legend-dot supplier"></span> Suppliers</span>
+                      <span><span class="legend-dot rider"></span> Active Riders</span>
+                    </div>
+                  </div>
+
+                  <div class="radar-metrics-row">
+                    <div class="radar-metric">
+                      <span class="rm-label">Suppliers in 10km:</span>
+                      <span class="rm-val" id="spatial-count">4 Found</span>
+                    </div>
+                    <div class="radar-metric">
+                      <span class="rm-label">Nearest Distance:</span>
+                      <span class="rm-val" id="spatial-nearest">1.8 km</span>
+                    </div>
+                    <div class="radar-metric">
+                      <span class="rm-label">Estimated Delivery:</span>
+                      <span class="rm-val" id="spatial-eta">14 mins</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Natural Language Order Dispatcher -->
+                <div class="spatial-nlp-col">
+                  <div class="nlp-card">
+                    <h4 class="nlp-title"><i class="fa-solid fa-robot"></i> DeepSeek Natural Language Bulk Order Agent</h4>
+                    <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 12px;">
+                      Type bulk inventory requests in plain English or Bengali. The agent classifies intent and auto-generates dispatch JSON.
+                    </p>
+
+                    <div class="nlp-input-wrapper">
+                      <textarea id="nlp-order-input" rows="3" class="custom-textarea" placeholder="e.g. Need 40 sacks Miniket Rice, 15 soybean oil jars, and 5 bags sugar urgently for Gulshan branch.">Need 30 sacks Miniket Rice 50kg and 10 boxes Teer Soybean Oil 5L for Mohakhali shop.</textarea>
+                      
+                      <div class="nlp-quick-prompts">
+                        <span class="prompt-chip" onclick="window.setNlpPrompt('Need 50kg Miniket Rice x20 and 5L Mustard Oil x10 urgent')">Rice & Oil Order</span>
+                        <span class="prompt-chip" onclick="window.setNlpPrompt('Cancel last pending order #TL-8492 immediately')">Cancel Order</span>
+                        <span class="prompt-chip" onclick="window.setNlpPrompt('Where is delivery rider for order #TL-3901?')">Rider Tracking</span>
+                      </div>
+
+                      <button id="btn-parse-order" class="btn btn-sm btn-primary full-width" onclick="window.parseAgenticOrder()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Process Order with Agentic LLM Pipeline
+                      </button>
+                    </div>
+
+                    <div class="nlp-output-container">
+                      <div class="nlp-output-header">
+                        <span><i class="fa-solid fa-code"></i> Structured Agent Dispatch Payload</span>
+                        <span class="badge-success" id="nlp-status">Intent: CREATE_BULK_ORDER</span>
+                      </div>
+                      <pre class="nlp-json-block" id="nlp-json-output"><code>{
+  "status": "PARSED_SUCCESS",
+  "items": [
+    { "sku": "RICE-MINIKET-50KG", "quantity": 30, "unit": "sack" },
+    { "sku": "OIL-TEER-5L", "quantity": 10, "unit": "box" }
+  ],
+  "merchant_loc": { "lat": 23.7771, "lng": 90.4056 },
+  "nearest_supplier_id": "SUPP_DHAKA_09",
+  "assigned_rider_id": "RIDER_BASHIR_42",
+  "otp_handshake": "849201"
+}</code></pre>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 3: Guided Mindfulness Breathing Visualizer -->
+          <div class="lab-panel" id="panel-lab-breathing">
+            <div class="lab-card glass-panel">
+              <div class="lab-card-header">
+                <div>
+                  <div class="lab-badge"><i class="fa-solid fa-heart-pulse"></i> Assistive AI UI</div>
+                  <h3 class="lab-title">Mindfulness Guided Breathing Engine</h3>
+                  <p class="text-muted">Interactive component from the <code>299b</code> AI Mental Health Support Bot.</p>
+                </div>
+                
+                <div class="breathing-mode-selector">
+                  <span class="preset-label">Technique:</span>
+                  <button class="preset-btn active" data-bmode="box" onclick="window.setBreathingMode('box')">Box Breathing (4-4-4-4)</button>
+                  <button class="preset-btn" data-bmode="relax" onclick="window.setBreathingMode('relax')">4-7-8 Deep Calm</button>
+                  <button class="preset-btn" data-bmode="coherent" onclick="window.setBreathingMode('coherent')">Coherent (5.5s)</button>
+                </div>
+              </div>
+
+              <div class="lab-body-breathing">
+                
+                <div class="breathing-stage">
+                  <div class="breathing-rings-wrapper">
+                    <div class="breathing-pulse-ring ring-1"></div>
+                    <div class="breathing-pulse-ring ring-2"></div>
+                    <div class="breathing-pulse-ring ring-3"></div>
+                    
+                    <div class="breathing-circle" id="breathing-circle">
+                      <span class="breath-phase-label" id="breathing-text">Inhale</span>
+                      <span class="breath-countdown" id="breathing-timer">4s</span>
+                      <span class="breath-sub-label" id="breathing-sub">Expand lungs slowly</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="breathing-meta-col">
+                  <div class="breathing-info-card">
+                    <h4><i class="fa-solid fa-sparkles"></i> Physiological Benefits</h4>
+                    <p>
+                      Box breathing activates the parasympathetic nervous system, lowering cortisol levels, regulating heart rate variability (HRV), and sharpening focus.
+                    </p>
+                    
+                    <div class="cycle-progress-bar-wrap">
+                      <div class="cycle-label-row">
+                        <span>Session Cycle: <strong id="cycle-count">0</strong> completed</span>
+                        <span id="cycle-time">0:00</span>
+                      </div>
+                      <div class="cycle-bar-track">
+                        <div class="cycle-bar-fill" id="cycle-bar-fill" style="width: 0%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="breathing-actions-row">
+                      <button id="btn-toggle-breath" class="btn btn-primary btn-glow full-width">
+                        <i class="fa-solid fa-play"></i> Start Guided Session
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 6. SKILLS MATRIX & KNOWLEDGE GRAPH -->
+    <!-- ================================================================= -->
     <section class="skills-section" id="skills">
       <div class="section-container">
         
         <div class="section-header">
-          <span class="section-subtitle">KNOWLEDGE GRAPH</span>
-          <h2 class="section-title">Skills Learned & Project Cross-References</h2>
+          <span class="section-subtitle">COMPETENCY GRAPH</span>
+          <h2 class="section-title">Skills & Knowledge Cross-Reference</h2>
           <p class="section-description">
-            Every skill below was acquired through hands-on architecture and development in specific projects. Click any skill tag to view its project origins and engineering context.
+            Every competency was mastered through real code in specific projects. Click any skill tag to view its project origins.
           </p>
           <div class="title-underline"></div>
         </div>
@@ -320,15 +744,17 @@
         <div class="skills-search-wrapper">
           <div class="search-input-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="skill-search" placeholder="Search skills (e.g. Flutter, Mach Kernel, PostGIS, C++, LLM)..." autocomplete="off">
+            <input type="text" id="skill-search" placeholder="Search skills (e.g. Flutter, Mach Kernel, PostGIS, C++, DeepSeek)..." autocomplete="off">
+            <span class="search-shortcut">Press <kbd>/</kbd></span>
           </div>
+
           <div class="skill-filter-tags">
-            <span class="pill-badge active" data-skill-cat="all">All Disciplines</span>
-            <span class="pill-badge" data-skill-cat="languages">Languages</span>
-            <span class="pill-badge" data-skill-cat="frameworks">Frameworks & SDKs</span>
-            <span class="pill-badge" data-skill-cat="systems">Systems & OS</span>
-            <span class="pill-badge" data-skill-cat="cloud">Databases & Cloud</span>
-            <span class="pill-badge" data-skill-cat="ai">AI & LLM Tooling</span>
+            <button class="pill-badge active" data-skill-cat="all">All Domains (24)</button>
+            <button class="pill-badge" data-skill-cat="languages">Languages</button>
+            <button class="pill-badge" data-skill-cat="frameworks">Frameworks & SDKs</button>
+            <button class="pill-badge" data-skill-cat="systems">Systems & OS</button>
+            <button class="pill-badge" data-skill-cat="cloud">Databases & Cloud</button>
+            <button class="pill-badge" data-skill-cat="ai">AI & LLMs</button>
           </div>
         </div>
 
@@ -337,9 +763,13 @@
           <!-- Rendered dynamically by app.js -->
         </div>
 
-        <!-- Project Skills Mapping Matrix Table -->
+        <!-- Repository Skills Mapping Matrix Table -->
         <div class="skills-matrix-table-container glass-panel">
-          <h3 class="table-title"><i class="fa-solid fa-table-cells"></i> Repository Skills Mastery Breakdown</h3>
+          <div class="matrix-table-header">
+            <h3 class="table-title"><i class="fa-solid fa-table-cells"></i> Repository Skills Mastery Breakdown</h3>
+            <span class="matrix-sub">Cross-referenced against production codebases</span>
+          </div>
+          
           <div class="table-responsive">
             <table class="matrix-table">
               <thead>
@@ -360,116 +790,9 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE LABS SECTION -->
-    <section class="labs-section" id="interactive-lab">
-      <div class="section-container">
-        
-        <div class="section-header">
-          <span class="section-subtitle">HANDS-ON SIMULATION</span>
-          <h2 class="section-title">Interactive Engineering Labs</h2>
-          <p class="section-description">
-            Experience real algorithms and interactive components adapted from my repositories.
-          </p>
-          <div class="title-underline"></div>
-        </div>
-
-        <div class="labs-grid">
-          
-          <!-- LAB 1: macOS Process Optimizer Simulator -->
-          <div class="lab-card glass-panel" id="lab-optimizer">
-            <div class="lab-card-header">
-              <div class="lab-badge"><i class="fa-solid fa-microchip"></i> Live Heuristic Demo</div>
-              <h3>macOS Dual-Score Process Optimizer</h3>
-              <p class="text-muted">Simulates the real scoring model from <code>smart_cpu_optimizations_macos</code> (C++17).</p>
-            </div>
-
-            <div class="lab-body">
-              <div class="sim-controls">
-                <div class="control-group">
-                  <label for="sim-cpu">Process CPU Usage: <span id="val-cpu" class="slider-val">78%</span></label>
-                  <input type="range" id="sim-cpu" min="0" max="100" value="78" class="custom-range">
-                </div>
-                <div class="control-group">
-                  <label for="sim-mem">Process Memory (RSS): <span id="val-mem" class="slider-val">42%</span></label>
-                  <input type="range" id="sim-mem" min="0" max="100" value="42" class="custom-range">
-                </div>
-                <div class="control-group">
-                  <label for="sim-importance">Process Category:</label>
-                  <select id="sim-importance" class="custom-select">
-                    <option value="10">User Background App (Importance: 10)</option>
-                    <option value="80">Elevated Priority App (Importance: 80)</option>
-                    <option value="100">macOS Protected Kernel Daemon (Importance: 100)</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Heuristic Output Display -->
-              <div class="sim-results-box">
-                <div class="formula-line">
-                  <code>ResourceScore = 0.55 × CPU% + 0.30 × MEM% + 0.15 × State</code>
-                </div>
-                <div class="formula-line">
-                  <code>ActionPriority = ResourceScore × (1 − Importance/100)</code>
-                </div>
-
-                <div class="sim-scores-row">
-                  <div class="score-card">
-                    <span class="score-label">Resource Score</span>
-                    <span class="score-number" id="calc-resource">58.5</span>
-                  </div>
-                  <div class="score-card">
-                    <span class="score-label">Action Priority</span>
-                    <span class="score-number score-accent" id="calc-action">52.6</span>
-                  </div>
-                  <div class="score-card">
-                    <span class="score-label">Optimization Verdict</span>
-                    <span class="score-status" id="calc-verdict">LOW PRIORITY RENICE</span>
-                  </div>
-                </div>
-
-                <button id="btn-run-sim-action" class="btn btn-sm btn-primary full-width">
-                  <i class="fa-solid fa-play"></i> Execute Simulated Renice Step
-                </button>
-                <div id="sim-log-terminal" class="sim-log">
-                  &gt; Optimizer initialized. Adjust sliders to inspect real-time scoring.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- LAB 2: Guided Breathing & Mental Health Widget -->
-          <div class="lab-card glass-panel" id="lab-breathing">
-            <div class="lab-card-header">
-              <div class="lab-badge"><i class="fa-solid fa-heart-pulse"></i> Assistive AI UI</div>
-              <h3>Guided Breathing Exercise Visualizer</h3>
-              <p class="text-muted">Interactive component from the <code>299b</code> Mental Health Bot.</p>
-            </div>
-
-            <div class="lab-body breathing-lab-body">
-              <div class="breathing-circle-container">
-                <div class="breathing-circle" id="breathing-circle">
-                  <span id="breathing-text">Inhale</span>
-                  <span id="breathing-timer">4s</span>
-                </div>
-              </div>
-
-              <div class="breathing-controls">
-                <button id="btn-toggle-breath" class="btn btn-primary">
-                  <i class="fa-solid fa-play"></i> Start Session
-                </button>
-                <p class="breathing-tip text-muted">
-                  Box Breathing Technique (4s Inhale - 4s Hold - 4s Exhale - 4s Hold) used for stress reduction.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT & CONNECT SECTION -->
+    <!-- ================================================================= -->
+    <!-- 7. CONTACT SECTION -->
+    <!-- ================================================================= -->
     <section class="contact-section" id="contact">
       <div class="section-container">
         
@@ -477,20 +800,22 @@
           <span class="section-subtitle">GET IN TOUCH</span>
           <h2 class="section-title">Let's Build Something Exceptional</h2>
           <p class="section-description">
-            Open for software engineering opportunities, collaborative systems research, mobile app development, and technical consulting.
+            Open for software engineering opportunities, systems research, Flutter mobile apps, and technical collaborations.
           </p>
           <div class="title-underline"></div>
         </div>
 
         <div class="contact-grid">
           
-          <div class="contact-info-card glass-panel">
-            <h3>Direct Channels</h3>
-            <p class="text-muted">Feel free to reach out directly through GitHub or social channels.</p>
+          <!-- Direct Channels Card -->
+          <div class="contact-info-card glass-panel" data-tilt>
+            <h3 class="contact-card-title"><i class="fa-solid fa-address-book"></i> Direct Channels</h3>
+            <p class="text-muted">Connect directly on GitHub or check out my repositories.</p>
 
             <div class="contact-links-list">
+              
               <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="contact-item">
-                <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                <div class="contact-icon cyan"><i class="fa-brands fa-github"></i></div>
                 <div class="contact-details">
                   <span class="contact-type">GitHub Profile</span>
                   <span class="contact-value">github.com/kazi343534</span>
@@ -498,65 +823,80 @@
                 <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
               </a>
 
-              <a href="https://kazi-youtube-dwonloader.vercel.app" target="_blank" rel="noopener noreferrer" class="contact-item">
-                <div class="contact-icon"><i class="fa-solid fa-globe"></i></div>
+              <a href="https://kazi343534.github.io/kazi-developer-portfolio/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-icon emerald"><i class="fa-solid fa-globe"></i></div>
                 <div class="contact-details">
-                  <span class="contact-type">Live Deployment</span>
+                  <span class="contact-type">Live Portfolio Website</span>
+                  <span class="contact-value">kazi343534.github.io/kazi-developer-portfolio/</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+              </a>
+
+              <a href="https://kazi-youtube-dwonloader.vercel.app" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-icon purple"><i class="fa-solid fa-cloud"></i></div>
+                <div class="contact-details">
+                  <span class="contact-type">Live Web Deployment</span>
                   <span class="contact-value">kazi-youtube-dwonloader.vercel.app</span>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
               </a>
 
-              <div class="contact-item">
-                <div class="contact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="contact-item non-clickable">
+                <div class="contact-icon indigo"><i class="fa-solid fa-graduation-cap"></i></div>
                 <div class="contact-details">
                   <span class="contact-type">Academic Background</span>
                   <span class="contact-value">North South University (NSU) CSE</span>
                 </div>
               </div>
 
-              <div class="contact-item">
-                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-item non-clickable">
+                <div class="contact-icon amber"><i class="fa-solid fa-location-dot"></i></div>
                 <div class="contact-details">
-                  <span class="contact-type">Location</span>
-                  <span class="contact-value">Bangladesh & Global Remote</span>
+                  <span class="contact-type">Location & Availability</span>
+                  <span class="contact-value">Bangladesh & Worldwide Remote</span>
                 </div>
               </div>
+
             </div>
           </div>
 
           <!-- Quick Message Form -->
           <div class="contact-form-card glass-panel">
-            <h3>Send a Direct Message</h3>
+            <h3 class="contact-card-title"><i class="fa-solid fa-envelope"></i> Send a Direct Message</h3>
+            <p class="text-muted" style="margin-bottom: 20px;">I respond to project inquiries and engineering opportunities promptly.</p>
+            
             <form id="contact-form" class="contact-form" onsubmit="event.preventDefault(); window.handleContactSubmit();">
-              <div class="form-group">
-                <label for="contact-name">Your Name</label>
-                <input type="text" id="contact-name" placeholder="John Doe" required>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name"><i class="fa-solid fa-user"></i> Your Name</label>
+                  <input type="text" id="contact-name" placeholder="Alex Morgan" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email"><i class="fa-solid fa-at"></i> Your Email</label>
+                  <input type="email" id="contact-email" placeholder="alex@company.com" required>
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="contact-email">Your Email</label>
-                <input type="email" id="contact-email" placeholder="john@example.com" required>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-topic">Inquiry Type</label>
+                <label for="contact-topic"><i class="fa-solid fa-tag"></i> Inquiry Subject</label>
                 <select id="contact-topic" class="custom-select">
-                  <option value="Job Opportunity">Full-Stack / Mobile Opportunity</option>
-                  <option value="Systems/C++ Project">Systems & C++ Collaboration</option>
-                  <option value="Freelance/Contract">Contract / Project Request</option>
-                  <option value="General Hello">General Inquiry</option>
+                  <option value="Full-Stack / Mobile Opportunity">Full-Stack / Mobile Opportunity (Flutter & Node)</option>
+                  <option value="Systems & C++ Collaboration">Systems & C++ Collaboration / Kernel</option>
+                  <option value="Freelance Project">Contract / Freelance Engineering</option>
+                  <option value="General Collaboration">General Inquiries & Networking</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="contact-message">Message</label>
-                <textarea id="contact-message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+                <label for="contact-message"><i class="fa-solid fa-comment-dots"></i> Message Content</label>
+                <textarea id="contact-message" rows="4" placeholder="Describe your team, project vision, or technical requirements..." required></textarea>
               </div>
 
-              <button type="submit" id="btn-submit-contact" class="btn btn-primary full-width">
-                <i class="fa-solid fa-paper-plane"></i> Send Message
+              <button type="submit" id="btn-submit-contact" class="btn btn-primary btn-glow full-width">
+                <i class="fa-solid fa-paper-plane"></i> Send Message Now
               </button>
+              
               <div id="contact-status-msg" class="contact-feedback"></div>
             </form>
           </div>
@@ -568,30 +908,41 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- ================================================================= -->
+  <!-- 8. SITE FOOTER -->
+  <!-- ================================================================= -->
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-left">
-        <span class="logo-bracket">&lt;</span><span class="logo-name">Kazi Imtiaz Hossain</span><span class="logo-bracket">/&gt;</span>
-        <p class="text-muted">Engineering reliable software from low-level systems to modern cloud applications.</p>
+        <span class="logo-sym">&lt;</span>
+        <span class="logo-text">Kazi Imtiaz Hossain</span>
+        <span class="logo-sym">/&gt;</span>
+        <p class="text-muted">Engineering reliable systems from low-level Mach kernels to modern mobile applications.</p>
       </div>
 
       <div class="footer-center">
-        <p>© 2026 Kazi Imtiaz Hossain. Open-source portfolio repository.</p>
+        <p>© 2026 Kazi Imtiaz Hossain. Built with Vanilla CSS, Canvas & JavaScript.</p>
+        <p class="footer-sub-links">
+          <a href="https://github.com/kazi343534" target="_blank">GitHub</a> • 
+          <a href="#hero">Back to Top</a> • 
+          <a href="#interactive-lab">Live Labs</a>
+        </p>
       </div>
 
       <div class="footer-right">
-        <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+        <a href="https://github.com/kazi343534" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub">
           <i class="fa-brands fa-github"></i>
         </a>
-        <a href="#hero" class="back-to-top" title="Back to Top">
-          <i class="fa-solid fa-chevron-up"></i>
+        <a href="#hero" class="back-to-top-btn" title="Scroll to Top" aria-label="Scroll to top">
+          <i class="fa-solid fa-arrow-up"></i>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- PROJECT DEEP-DIVE MODAL -->
+  <!-- ================================================================= -->
+  <!-- 9. PROJECT DEEP-DIVE MODAL DIALOG -->
+  <!-- ================================================================= -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true">
     <div class="modal-container glass-panel">
       <button class="modal-close-btn" id="modal-close" aria-label="Close dialog">

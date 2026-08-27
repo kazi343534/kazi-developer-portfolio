@@ -1,7 +1,15 @@
 /**
- * KAZI IMTIAZ HOSSAIN - DEVELOPER PORTFOLIO ENGINE
- * Handles dynamic data rendering, GitHub sync, interactive simulators,
- * skill cross-referencing, and modern UI interactions.
+ * KAZI IMTIAZ HOSSAIN - ULTRA-PREMIUM DEVELOPER PORTFOLIO ENGINE
+ * 
+ * Includes:
+ * 1. Project & Skills Knowledge Dataset
+ * 2. Neural Canvas Particle Engine (Constellation Grid)
+ * 3. 3D Card Tilt & Specular Glare Physics
+ * 4. Interactive Live Terminal Shell
+ * 5. 3 Engineering Labs (macOS Optimizer, PostGIS Radar, Breathing Engine)
+ * 6. Web Audio API Micro-Haptics
+ * 7. Toast Notification System & Keyboard Shortcuts
+ * 8. Real-time GitHub REST API Telemetry
  */
 
 // ==========================================================================
@@ -66,7 +74,7 @@ const PROJECTS_DATA = [
       "Zero simulation: operates entirely on real kernel metrics identical to Activity Monitor",
       "Dual-score model: ResourceScore = 0.55×CPU + 0.30×MEM + 0.15×State",
       "System daemon immunity: Importance score protects kernel tasks & nice < 0 daemons",
-      "TOCTOU validation via `proc_pidpath()` before applying any scheduling change",
+      "TOCTOU validation via proc_pidpath() before applying any scheduling change",
       "Automated Before vs After 1-second measurement window to evaluate success",
       "Dual interface: Interactive Unicode TUI and Native Cocoa App with live charts"
     ]
@@ -96,7 +104,7 @@ const PROJECTS_DATA = [
       "Direct in-page 'Download' button injected into native YouTube player controls",
       "Format selector popup: 1080p, 720p, 480p, MP3 audio extraction",
       "Automated stream merging combining high-res video and adaptive audio streams",
-      "Cross-platform setup script (`setup.sh`) for one-click environment provisioning",
+      "Cross-platform setup script (setup.sh) for one-click environment provisioning",
       "Live deployment companion dashboard on Vercel"
     ]
   },
@@ -161,7 +169,7 @@ const PROJECTS_DATA = [
 ];
 
 // ==========================================================================
-// 2. SKILLS MATRIX DATASET
+// 2. SKILLS DATASET
 // ==========================================================================
 
 const SKILLS_DATA = [
@@ -228,25 +236,274 @@ const SKILLS_DATA = [
 ];
 
 // ==========================================================================
-// 3. INITIALIZATION & DOM RENDERING
+// 3. SOUND SYNTHESIS ENGINE (Web Audio API)
 // ==========================================================================
 
-document.addEventListener("DOMContentLoaded", () => {
-  initTypingAnimation();
-  renderProjects("all");
-  renderSkillsCategoryGrid("all");
-  renderSkillsMatrixTable();
-  initFilterButtons();
-  initSkillsSearch();
-  initLabs();
-  initThemeToggle();
-  initMobileMenu();
-  fetchGitHubProfile();
-  initModalListeners();
-});
+let audioCtx = null;
+let soundEnabled = false;
+
+function initAudioEngine() {
+  const soundToggle = document.getElementById("sound-toggle");
+  const soundIcon = document.getElementById("sound-icon");
+  
+  const savedSound = localStorage.getItem("kazi_sound") === "true";
+  soundEnabled = savedSound;
+  updateSoundIcon();
+
+  if (soundToggle) {
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("kazi_sound", soundEnabled);
+      updateSoundIcon();
+      
+      if (soundEnabled) {
+        ensureAudioContext();
+        playTone(600, 0.08, "sine");
+        window.showToast("Sound feedback enabled", "fa-solid fa-volume-high");
+      } else {
+        window.showToast("Sound feedback muted", "fa-solid fa-volume-xmark");
+      }
+    });
+  }
+}
+
+function updateSoundIcon() {
+  const soundIcon = document.getElementById("sound-icon");
+  if (!soundIcon) return;
+  soundIcon.className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+}
+
+function ensureAudioContext() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioCtx = new AudioContext();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function playTone(freq = 440, duration = 0.05, type = "sine", gainVal = 0.05) {
+  if (!soundEnabled) return;
+  try {
+    ensureAudioContext();
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {
+    // Ignore audio policy blocks
+  }
+}
 
 // ==========================================================================
-// 4. DYNAMIC TYPING EFFECT
+// 4. NEURAL CANVAS PARTICLES ENGINE
+// ==========================================================================
+
+function initBackgroundCanvas() {
+  const canvas = document.getElementById("bg-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
+  const particles = [];
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      radius: Math.random() * 1.8 + 0.8,
+      alpha: Math.random() * 0.5 + 0.2
+    });
+  }
+
+  let mouseX = width / 2;
+  let mouseY = height / 2;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      const p1 = particles[i];
+
+      // Update position
+      p1.x += p1.vx;
+      p1.y += p1.vy;
+
+      if (p1.x < 0 || p1.x > width) p1.vx *= -1;
+      if (p1.y < 0 || p1.y > height) p1.vy *= -1;
+
+      // Draw particle dot
+      ctx.beginPath();
+      ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 245, 212, ${p1.alpha})`;
+      ctx.fill();
+
+      // Connect near particles
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p1.x - p2.x;
+        const dy = p1.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          const lineAlpha = (1 - dist / 130) * 0.18;
+          ctx.strokeStyle = `rgba(0, 245, 212, ${lineAlpha})`;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  render();
+}
+
+// ==========================================================================
+// 5. CUSTOM CURSOR & 3D TILT ENGINE
+// ==========================================================================
+
+function initCustomCursor() {
+  const dot = document.getElementById("cursor-dot");
+  const ring = document.getElementById("cursor-ring");
+  if (!dot || !ring) return;
+
+  let mouseX = -100;
+  let mouseY = -100;
+  let ringX = -100;
+  let ringY = -100;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = `${mouseX}px`;
+    dot.style.top = `${mouseY}px`;
+  });
+
+  function loop() {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+    ring.style.left = `${ringX}px`;
+    ring.style.top = `${ringY}px`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // Add hover effect over interactive elements
+  const hoverables = document.querySelectorAll("a, button, input, select, textarea, .project-card, .skill-item, [data-tilt]");
+  hoverables.forEach(el => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+  });
+}
+
+function init3DCardTilt() {
+  const card = document.getElementById("profile-card-3d");
+  const glare = document.getElementById("card-glare");
+  if (!card) return;
+
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateX = ((y - centerY) / centerY) * -12;
+    const rotateY = ((x - centerX) / centerX) * 12;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    
+    if (glare) {
+      const glareX = (x / rect.width) * 100;
+      const glareY = (y / rect.height) * 100;
+      glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.22), transparent 60%)`;
+    }
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+    if (glare) {
+      glare.style.background = `radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 70%)`;
+    }
+  });
+}
+
+// ==========================================================================
+// 6. SCROLL PROGRESS BAR
+// ==========================================================================
+
+function initScrollProgress() {
+  const bar = document.getElementById("scroll-progress-bar");
+  if (!bar) return;
+
+  window.addEventListener("scroll", () => {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (window.scrollY / totalHeight) * 100;
+    bar.style.width = `${progress}%`;
+  });
+}
+
+// ==========================================================================
+// 7. TOAST NOTIFICATION SYSTEM
+// ==========================================================================
+
+window.showToast = function(message, icon = "fa-solid fa-circle-check") {
+  const container = document.getElementById("toast-container");
+  if (!container) return;
+
+  playTone(880, 0.05, "triangle");
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = `<i class="${icon}"></i> <span>${escapeHtml(message)}</span>`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add("toast-fadeout");
+    setTimeout(() => toast.remove(), 350);
+  }, 2800);
+};
+
+window.copyToClipboard = function(text, successMsg = "Copied to clipboard!") {
+  navigator.clipboard.writeText(text).then(() => {
+    window.showToast(successMsg, "fa-solid fa-copy");
+  }).catch(() => {
+    window.showToast(text, "fa-solid fa-copy");
+  });
+};
+
+// ==========================================================================
+// 8. DYNAMIC TYPING ANIMATION
 // ==========================================================================
 
 function initTypingAnimation() {
@@ -254,18 +511,18 @@ function initTypingAnimation() {
   if (!typingElement) return;
 
   const phrases = [
-    "Full-Stack Development & Architecture",
-    "Flutter Cross-Platform Mobile Apps",
-    "C++17 macOS Kernel Systems Programming",
-    "PostGIS Geospatial B2B Marketplaces",
-    "DeepSeek & OpenRouter AI Integrations",
-    "Chrome Extensions & Media Engineering"
+    "C++17 macOS Mach Kernel Systems",
+    "Flutter 3.47 Mobile Architectures",
+    "PostGIS 10km Geospatial Logistics",
+    "DeepSeek AI Agentic Order Pipelines",
+    "HLS Adaptive Video Streaming Systems",
+    "Chrome Manifest V3 Web Extensions"
   ];
 
   let phraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typingSpeed = 70;
+  let typingSpeed = 65;
 
   function typeLoop() {
     const currentPhrase = phrases[phraseIndex];
@@ -273,20 +530,20 @@ function initTypingAnimation() {
     if (isDeleting) {
       typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
       charIndex--;
-      typingSpeed = 35;
+      typingSpeed = 30;
     } else {
       typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
       charIndex++;
-      typingSpeed = 75;
+      typingSpeed = 70;
     }
 
     if (!isDeleting && charIndex === currentPhrase.length) {
-      typingSpeed = 1800; // Pause at full phrase
+      typingSpeed = 2000;
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       phraseIndex = (phraseIndex + 1) % phrases.length;
-      typingSpeed = 400; // Pause before typing next
+      typingSpeed = 350;
     }
 
     setTimeout(typeLoop, typingSpeed);
@@ -296,42 +553,179 @@ function initTypingAnimation() {
 }
 
 // ==========================================================================
-// 5. RENDER PROJECTS
+// 9. INTERACTIVE LIVE TERMINAL SHELL
 // ==========================================================================
 
-function renderProjects(filter = "all") {
+function initTerminalShell() {
+  const input = document.getElementById("term-input");
+  const sendBtn = document.getElementById("term-send-btn");
+
+  if (!input) return;
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const cmd = input.value.trim();
+      if (cmd) {
+        window.runTerminalCommand(cmd);
+        input.value = "";
+      }
+    }
+  });
+
+  if (sendBtn) {
+    sendBtn.addEventListener("click", () => {
+      const cmd = input.value.trim();
+      if (cmd) {
+        window.runTerminalCommand(cmd);
+        input.value = "";
+      }
+    });
+  }
+}
+
+window.runTerminalCommand = function(cmd) {
+  const output = document.getElementById("term-output");
+  if (!output) return;
+
+  playTone(520, 0.04, "square");
+
+  const cleanCmd = cmd.toLowerCase().trim();
+  const line = document.createElement("div");
+  line.className = "term-line";
+  line.innerHTML = `<span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">${escapeHtml(cmd)}</span>`;
+  output.appendChild(line);
+
+  const res = document.createElement("div");
+  res.className = "term-res";
+
+  switch (cleanCmd) {
+    case "help":
+      res.innerHTML = `Available commands: <strong>whoami</strong>, <strong>projects</strong>, <strong>skills</strong>, <strong>optimizer</strong>, <strong>spatial</strong>, <strong>breathing</strong>, <strong>contact</strong>, <strong>git</strong>, <strong>clear</strong>`;
+      break;
+    case "whoami":
+      res.className = "term-res-accent";
+      res.innerHTML = `» Kazi Imtiaz Hossain (@kazi343534)<br>» CSE Student @ North South University<br>» Full-Stack Developer & Low-Level Systems Programmer`;
+      break;
+    case "projects":
+      res.innerHTML = `» Found 5 production repositories. Navigating to Projects section...`;
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+      break;
+    case "skills":
+      res.innerHTML = `» Loading Competency Matrix (C++, Dart, Flutter, Node.js, PostGIS, DeepSeek)...`;
+      document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
+      break;
+    case "optimizer":
+      res.className = "term-res-success";
+      res.innerHTML = `» Launching macOS Process Optimizer Lab...`;
+      window.switchLabTab("optimizer");
+      document.getElementById("interactive-lab")?.scrollIntoView({ behavior: "smooth" });
+      break;
+    case "spatial":
+    case "tradelink":
+      res.className = "term-res-success";
+      res.innerHTML = `» Launching PostGIS Spatial Radar & LLM Dispatcher...`;
+      window.switchLabTab("spatial");
+      document.getElementById("interactive-lab")?.scrollIntoView({ behavior: "smooth" });
+      break;
+    case "breathing":
+    case "lab":
+      res.className = "term-res-success";
+      res.innerHTML = `» Launching Mindfulness Guided Breathing Visualizer...`;
+      window.switchLabTab("breathing");
+      document.getElementById("interactive-lab")?.scrollIntoView({ behavior: "smooth" });
+      break;
+    case "contact":
+    case "hire":
+      res.innerHTML = `» Scrolling to Contact Channels...`;
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      break;
+    case "git":
+    case "git log":
+      res.innerHTML = `» HEAD: 7a6e2c6 (main) - Deploy high-impact portfolio with 3 live simulators`;
+      break;
+    case "clear":
+      window.clearTerminal();
+      return;
+    case "easter-egg":
+      res.className = "term-res-accent";
+      res.innerHTML = `🚀 Matrix mode unlocked! Building the future of systems engineering.`;
+      playTone(1200, 0.2, "sine");
+      break;
+    default:
+      res.className = "term-res";
+      res.style.color = "var(--accent-red)";
+      res.innerHTML = `zsh: command not found: ${escapeHtml(cmd)}. Type <strong>help</strong> for available commands.`;
+      break;
+  }
+
+  output.appendChild(res);
+  output.scrollTop = output.scrollHeight;
+};
+
+window.clearTerminal = function() {
+  const output = document.getElementById("term-output");
+  if (!output) return;
+  output.innerHTML = `
+    <div class="term-line"><span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">clear</span></div>
+    <div class="term-res">Terminal cleared. Type 'help' for command list.</div>
+  `;
+};
+
+// ==========================================================================
+// 10. PROJECTS RENDERING & SEARCH
+// ==========================================================================
+
+function renderProjects(filter = "all", searchQuery = "") {
   const grid = document.getElementById("projects-grid");
   if (!grid) return;
 
-  const filteredProjects = filter === "all" 
-    ? PROJECTS_DATA 
-    : PROJECTS_DATA.filter(p => p.category === filter);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredProjects = PROJECTS_DATA.filter(project => {
+    if (filter !== "all" && project.category !== filter) return false;
+    if (normalizedQuery) {
+      const matchTitle = project.title.toLowerCase().includes(normalizedQuery);
+      const matchDesc = project.shortDesc.toLowerCase().includes(normalizedQuery);
+      const matchTech = project.techStack.some(t => t.toLowerCase().includes(normalizedQuery));
+      if (!matchTitle && !matchDesc && !matchTech) return false;
+    }
+    return true;
+  });
+
+  if (filteredProjects.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+        <i class="fa-solid fa-magnifying-glass" style="font-size: 2.5rem; margin-bottom: 14px; display: block; color: var(--accent-cyan);"></i>
+        <h3>No projects match your filter</h3>
+        <p>Try searching for "Flutter", "C++", "Kernel", or "PostGIS"</p>
+      </div>
+    `;
+    return;
+  }
 
   grid.innerHTML = filteredProjects.map(project => {
     const techTagsHtml = project.techStack.slice(0, 5).map(tech => 
       `<span class="tag">${escapeHtml(tech)}</span>`
     ).join("");
 
-    const skillsTagsHtml = project.skillsLearned.slice(0, 3).map(skill => 
+    const skillsTagsHtml = project.skillsLearned.slice(0, 2).map(skill => 
       `<span class="tag tag-emerald"><i class="fa-solid fa-check"></i> ${escapeHtml(skill)}</span>`
     ).join("");
 
     const liveBtnHtml = project.liveDemoUrl 
-      ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-icon-link" title="Open Live Site"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>`
+      ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-icon-link" title="Open Live Site"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>`
       : "";
 
     return `
       <div class="project-card" data-project-id="${project.id}">
-        <div class="project-banner" style="background-color: #0b1120;">
+        <div class="project-banner">
           <div class="project-banner-overlay"></div>
           <span class="tag ${project.badgeColor} project-badge-corner">${escapeHtml(project.badge)}</span>
           <i class="${project.icon} project-banner-icon"></i>
         </div>
 
         <div class="project-body">
-          <div class="project-title-row">
-            <h3 class="project-title">${escapeHtml(project.title)}</h3>
-          </div>
+          <h3 class="project-title">${escapeHtml(project.title)}</h3>
           <div class="project-repo-name">
             <i class="fa-brands fa-github"></i> ${escapeHtml(project.repoName)}
           </div>
@@ -340,7 +734,7 @@ function renderProjects(filter = "all") {
 
           <div class="card-skills-learned">
             <div class="skills-learned-heading">
-              <i class="fa-solid fa-brain"></i> Skills Mastered:
+              <i class="fa-solid fa-brain"></i> Key Mastery:
             </div>
             <div class="skills-tags-wrap">
               ${skillsTagsHtml}
@@ -349,14 +743,14 @@ function renderProjects(filter = "all") {
 
           <div class="project-tech-tags">
             ${techTagsHtml}
-            ${project.techStack.length > 5 ? `<span class="tag">+${project.techStack.length - 5} more</span>` : ''}
+            ${project.techStack.length > 5 ? `<span class="tag">+${project.techStack.length - 5}</span>` : ''}
           </div>
 
           <div class="project-footer-actions">
-            <button class="btn btn-sm btn-primary full-width" onclick="window.openProjectModal('${project.id}')">
-              <i class="fa-solid fa-circle-info"></i> Deep Dive & Architecture
+            <button class="btn btn-sm btn-primary" onclick="window.openProjectModal('${project.id}')">
+              <i class="fa-solid fa-circle-info"></i> Deep Dive
             </button>
-            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary btn-icon-link" title="View Source on GitHub">
+            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" title="View Source on GitHub">
               <i class="fa-brands fa-github"></i> Source
             </a>
             ${liveBtnHtml}
@@ -367,8 +761,32 @@ function renderProjects(filter = "all") {
   }).join("");
 }
 
+function initProjectSearchAndFilters() {
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const searchInput = document.getElementById("project-search-input");
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filterValue = btn.getAttribute("data-filter");
+      const searchVal = searchInput ? searchInput.value : "";
+      playTone(480, 0.04, "sine");
+      renderProjects(filterValue, searchVal);
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      const activeBtn = document.querySelector(".filter-btn.active");
+      const activeFilter = activeBtn ? activeBtn.getAttribute("data-filter") : "all";
+      renderProjects(activeFilter, e.target.value);
+    });
+  }
+}
+
 // ==========================================================================
-// 6. RENDER SKILLS CATEGORIES & MATRIX
+// 11. SKILLS MATRIX & KNOWLEDGE GRAPH
 // ==========================================================================
 
 function renderSkillsCategoryGrid(categoryFilter = "all", searchQuery = "") {
@@ -417,8 +835,8 @@ function renderSkillsCategoryGrid(categoryFilter = "all", searchQuery = "") {
 
   container.innerHTML = cardsHtml || `
     <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-      <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; margin-bottom: 12px; display: block;"></i>
-      No skills match your search query. Try searching for "Flutter", "Mach", "C++", or "PostGIS".
+      <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; margin-bottom: 12px; display: block; color: var(--accent-cyan);"></i>
+      No skills match your query. Try searching for "Flutter", "Mach", "C++", or "PostGIS".
     </div>
   `;
 }
@@ -452,46 +870,31 @@ function renderSkillsMatrixTable() {
   `).join("");
 }
 
-// ==========================================================================
-// 7. FILTER BUTTONS & SEARCH INTERACTIONS
-// ==========================================================================
+function initSkillsInteractions() {
+  const searchInput = document.getElementById("skill-search");
+  const badges = document.querySelectorAll(".pill-badge");
 
-function initFilterButtons() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const filterValue = btn.getAttribute("data-filter");
-      renderProjects(filterValue);
-    });
-  });
-
-  const skillPillBadges = document.querySelectorAll(".pill-badge");
-  skillPillBadges.forEach(badge => {
+  badges.forEach(badge => {
     badge.addEventListener("click", () => {
-      skillPillBadges.forEach(b => b.classList.remove("active"));
+      badges.forEach(b => b.classList.remove("active"));
       badge.classList.add("active");
       const cat = badge.getAttribute("data-skill-cat");
-      const searchVal = document.getElementById("skill-search")?.value || "";
+      const searchVal = searchInput ? searchInput.value : "";
+      playTone(460, 0.04, "sine");
       renderSkillsCategoryGrid(cat, searchVal);
     });
   });
-}
 
-function initSkillsSearch() {
-  const searchInput = document.getElementById("skill-search");
-  if (!searchInput) return;
-
-  searchInput.addEventListener("input", (e) => {
-    const activeBadge = document.querySelector(".pill-badge.active");
-    const activeCat = activeBadge ? activeBadge.getAttribute("data-skill-cat") : "all";
-    renderSkillsCategoryGrid(activeCat, e.target.value);
-  });
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      const activeBadge = document.querySelector(".pill-badge.active");
+      const activeCat = activeBadge ? activeBadge.getAttribute("data-skill-cat") : "all";
+      renderSkillsCategoryGrid(activeCat, e.target.value);
+    });
+  }
 }
 
 window.highlightProjectFromSkill = function(sourceRepo) {
-  // Find project by repo or name
   const matchedProject = PROJECTS_DATA.find(p => sourceRepo.toLowerCase().includes(p.id) || p.repoName.toLowerCase().includes(sourceRepo.toLowerCase()));
   if (matchedProject) {
     window.openProjectModal(matchedProject.id);
@@ -499,11 +902,46 @@ window.highlightProjectFromSkill = function(sourceRepo) {
 };
 
 // ==========================================================================
-// 8. INTERACTIVE LABS (SIMULATORS)
+// 12. LABS CONTROLLER (3 LIVE SIMULATORS)
 // ==========================================================================
 
-function initLabs() {
-  // Lab 1: macOS Process Optimizer Simulator
+function initLabsEngine() {
+  // Tab switcher
+  const tabBtns = document.querySelectorAll(".lab-tab-btn");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const labKey = btn.getAttribute("data-lab");
+      window.switchLabTab(labKey);
+    });
+  });
+
+  // Lab 1: Optimizer
+  initOptimizerLab();
+
+  // Lab 2: Spatial Radar
+  initSpatialRadarLab();
+
+  // Lab 3: Breathing
+  initBreathingLab();
+}
+
+window.switchLabTab = function(labKey) {
+  const tabBtns = document.querySelectorAll(".lab-tab-btn");
+  const panels = document.querySelectorAll(".lab-panel");
+
+  tabBtns.forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-lab") === labKey);
+  });
+
+  panels.forEach(p => {
+    p.classList.toggle("active", p.id === `panel-lab-${labKey}`);
+  });
+
+  playTone(540, 0.05, "triangle");
+};
+
+// --- LAB 1: macOS Process Optimizer ---
+function initOptimizerLab() {
   const cpuSlider = document.getElementById("sim-cpu");
   const memSlider = document.getElementById("sim-mem");
   const impSelect = document.getElementById("sim-importance");
@@ -512,6 +950,7 @@ function initLabs() {
   const calcResource = document.getElementById("calc-resource");
   const calcAction = document.getElementById("calc-action");
   const calcVerdict = document.getElementById("calc-verdict");
+  const calcSubverdict = document.getElementById("calc-subverdict");
   const btnRunAction = document.getElementById("btn-run-sim-action");
   const terminalLog = document.getElementById("sim-log-terminal");
 
@@ -526,7 +965,6 @@ function initLabs() {
     valMem.textContent = `${mem}%`;
 
     // Real C++ formula from smart_cpu_optimizations_macos
-    // ResourceScore = 0.55 * CPU + 0.30 * MEM + 0.15 * State (Running state = 100)
     const resourceScore = (0.55 * cpu) + (0.30 * mem) + (0.15 * 100);
     const actionPriority = resourceScore * (1.0 - (imp / 100.0));
 
@@ -534,17 +972,21 @@ function initLabs() {
     calcAction.textContent = actionPriority.toFixed(1);
 
     if (imp >= 100) {
-      calcVerdict.textContent = "PROTECTED (NO ACTION)";
+      calcVerdict.textContent = "PROTECTED (IMMUNE)";
       calcVerdict.style.color = "var(--accent-red)";
+      calcSubverdict.textContent = "macOS Kernel Daemon (No action)";
     } else if (actionPriority >= 45) {
-      calcVerdict.textContent = "RENICE REQUIRED (NICE +2)";
+      calcVerdict.textContent = "RENICE REQUIRED";
       calcVerdict.style.color = "var(--accent-amber)";
+      calcSubverdict.textContent = "Action priority exceeds 45 (Nice +2)";
     } else if (actionPriority >= 20) {
       calcVerdict.textContent = "MODERATE PRESSURE";
       calcVerdict.style.color = "var(--accent-cyan)";
+      calcSubverdict.textContent = "System monitoring active";
     } else {
       calcVerdict.textContent = "OPTIMAL / NORMAL";
       calcVerdict.style.color = "var(--accent-emerald)";
+      calcSubverdict.textContent = "Safe envelope (Nice 0)";
     }
   }
 
@@ -561,87 +1003,378 @@ function initLabs() {
       const imp = parseFloat(impSelect.value);
       const prio = parseFloat(calcAction.textContent);
 
+      playTone(650, 0.08, "square");
+
       if (imp >= 100) {
-        terminalLog.innerHTML = `&gt; <span style="color:#ef4444;">[ABORT] Target process PID 3842 is a protected macOS kernel daemon (Importance=100). Safety protocol active.</span>`;
+        terminalLog.innerHTML += `<br>&gt; <span style="color:#ef4444;">[ABORT] PID 3842 is a protected macOS Mach kernel task (Importance=100). Syscall blocked.</span>`;
+        window.showToast("Kernel Daemon is protected from renice", "fa-solid fa-shield");
+        terminalLog.scrollTop = terminalLog.scrollHeight;
         return;
       }
 
       if (prio < 20) {
-        terminalLog.innerHTML = `&gt; <span style="color:#34d399;">[PASS] Action priority ${prio} &lt; 20 threshold. Process is within safe operational envelope.</span>`;
+        terminalLog.innerHTML += `<br>&gt; <span style="color:#10b981;">[PASS] Priority ${prio} &lt; 20 threshold. Process operates within baseline envelope.</span>`;
+        terminalLog.scrollTop = terminalLog.scrollHeight;
         return;
       }
 
-      // Simulate renice
-      terminalLog.innerHTML = `
-        &gt; [TOCTOU] Verified proc_pidpath(3842) == "/Applications/UserApp.app/Contents/MacOS/App" [OK]<br>
-        &gt; [ACTION] Calling setpriority(PRIO_PROCESS, 3842, nice_current + 2)... [SUCCESS]<br>
-        &gt; [VERIFY] Nice updated: 0 -> 2. Measuring 1000ms after-effect window...<br>
-        &gt; <span style="color:#38bdf8;">[VERDICT] Target CPU dropped from ${cpu}% to ${(cpu * 0.72).toFixed(1)}%. System performance IMPROVED.</span>
+      terminalLog.innerHTML += `
+        <br>&gt; <span style="color:#00f5d4;">[TOCTOU] Checked proc_pidpath(4921) == "/Applications/UserApp.app/Contents/MacOS/App" [VALID]</span>
+        <br>&gt; [SYSCALL] setpriority(PRIO_PROCESS, 4921, nice_current + 2) [SUCCESS]
+        <br>&gt; [VERIFY] Nice: 0 -> +2. 1000ms window: CPU dropped ${cpu}% -> ${(cpu * 0.68).toFixed(1)}%.
       `;
+      terminalLog.scrollTop = terminalLog.scrollHeight;
+      window.showToast("Simulated dynamic renicing applied successfully!", "fa-solid fa-check-double");
     });
   }
+}
 
-  // Lab 2: Guided Box Breathing Visualizer (299b)
+window.applyOptimizerPreset = function(preset) {
+  const cpuSlider = document.getElementById("sim-cpu");
+  const memSlider = document.getElementById("sim-mem");
+  const impSelect = document.getElementById("sim-importance");
+
+  if (!cpuSlider || !memSlider || !impSelect) return;
+
+  switch (preset) {
+    case "chrome":
+      cpuSlider.value = 82;
+      memSlider.value = 75;
+      impSelect.value = 10;
+      break;
+    case "xcode":
+      cpuSlider.value = 95;
+      memSlider.value = 60;
+      impSelect.value = 40;
+      break;
+    case "daemon":
+      cpuSlider.value = 45;
+      memSlider.value = 30;
+      impSelect.value = 100;
+      break;
+    case "idle":
+      cpuSlider.value = 12;
+      memSlider.value = 18;
+      impSelect.value = 10;
+      break;
+  }
+
+  cpuSlider.dispatchEvent(new Event("input"));
+  playTone(580, 0.05, "sine");
+};
+
+window.clearOptimizerLog = function() {
+  const terminalLog = document.getElementById("sim-log-terminal");
+  if (terminalLog) terminalLog.innerHTML = "&gt; [LOG CLEARED] Mach telemetric listener active.";
+};
+
+// --- LAB 2: TradeLink PostGIS Spatial Radar & LLM ---
+let merchantPos = { x: 200, y: 170 };
+const suppliers = [
+  { id: "SUPP_1", name: "Gulshan Wholesaler", x: 230, y: 140, dist: 1.8 },
+  { id: "SUPP_2", name: "Mohakhali Depot", x: 170, y: 210, dist: 2.4 },
+  { id: "SUPP_3", name: "Tejgaon Hub", x: 260, y: 220, dist: 4.1 },
+  { id: "SUPP_4", name: "Banani Traders", x: 150, y: 120, dist: 3.5 },
+  { id: "SUPP_5", name: "Uttara Warehouse (Out of 10km)", x: 330, y: 70, dist: 12.8 }
+];
+let activeRider = { x: 215, y: 155 };
+
+function initSpatialRadarLab() {
+  const canvas = document.getElementById("spatial-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  let scanAngle = 0;
+
+  function drawRadar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const cx = merchantPos.x;
+    const cy = merchantPos.y;
+    const maxRadius = 110; // represents 10km
+
+    // Concentric PostGIS distance rings
+    ctx.strokeStyle = "rgba(0, 245, 212, 0.15)";
+    ctx.lineWidth = 1;
+
+    [35, 70, maxRadius].forEach((r, idx) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(0, 245, 212, 0.4)";
+      ctx.font = "9px JetBrains Mono";
+      ctx.fillText(`${(idx + 1) * 3.3}km`, cx + r - 16, cy - 4);
+    });
+
+    // 10km boundary highlight
+    ctx.strokeStyle = "rgba(0, 245, 212, 0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, maxRadius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Radar Scanline sweep
+    scanAngle += 0.03;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, maxRadius, scanAngle, scanAngle + 0.35);
+    ctx.fillStyle = "rgba(0, 245, 212, 0.12)";
+    ctx.fill();
+
+    // Draw Merchant (Center)
+    ctx.beginPath();
+    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#00f5d4";
+    ctx.shadowColor = "#00f5d4";
+    ctx.shadowBlur = 10;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Draw Suppliers
+    suppliers.forEach(s => {
+      const dx = s.x - cx;
+      const dy = s.y - cy;
+      const distPx = Math.sqrt(dx * dx + dy * dy);
+      const isWithin10km = distPx <= maxRadius;
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = isWithin10km ? "#818cf8" : "#475569";
+      ctx.fill();
+
+      ctx.fillStyle = isWithin10km ? "#c7d2fe" : "#64748b";
+      ctx.font = "9px Inter";
+      ctx.fillText(s.name, s.x + 8, s.y + 3);
+    });
+
+    // Draw Rider
+    ctx.beginPath();
+    ctx.arc(activeRider.x, activeRider.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#10b981";
+    ctx.shadowColor = "#10b981";
+    ctx.shadowBlur = 8;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(drawRadar);
+  }
+
+  drawRadar();
+
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    merchantPos.x = e.clientX - rect.left;
+    merchantPos.y = e.clientY - rect.top;
+
+    // Recalculate metrics
+    let withinCount = 0;
+    let minDistance = 999;
+
+    suppliers.forEach(s => {
+      const dx = s.x - merchantPos.x;
+      const dy = s.y - merchantPos.y;
+      const distKm = (Math.sqrt(dx * dx + dy * dy) / 11) * 1.0;
+      s.dist = distKm;
+      if (distKm <= 10) withinCount++;
+      if (distKm < minDistance) minDistance = distKm;
+    });
+
+    document.getElementById("spatial-count").textContent = `${withinCount} Found`;
+    document.getElementById("spatial-nearest").textContent = `${minDistance.toFixed(1)} km`;
+    document.getElementById("spatial-eta").textContent = `${Math.max(8, Math.round(minDistance * 5.5))} mins`;
+
+    playTone(720, 0.05, "sine");
+    window.showToast("PostGIS 10km spatial radius recalculated", "fa-solid fa-location-crosshairs");
+  });
+}
+
+window.setNlpPrompt = function(promptText) {
+  const textarea = document.getElementById("nlp-order-input");
+  if (textarea) textarea.value = promptText;
+  window.parseAgenticOrder();
+};
+
+window.parseAgenticOrder = function() {
+  const textarea = document.getElementById("nlp-order-input");
+  const jsonOutput = document.getElementById("nlp-json-output");
+  const statusBadge = document.getElementById("nlp-status");
+  if (!textarea || !jsonOutput) return;
+
+  playTone(840, 0.08, "triangle");
+  const text = textarea.value;
+
+  let intent = "CREATE_BULK_ORDER";
+  let items = [];
+
+  if (text.toLowerCase().includes("cancel")) {
+    intent = "CANCEL_ORDER";
+    statusBadge.textContent = "Intent: CANCEL_ORDER";
+    jsonOutput.innerHTML = `<code>${JSON.stringify({
+      status: "INTENT_PROCESSED",
+      action: "CANCEL_ORDER_REQUEST",
+      order_id: "#TL-8492",
+      reason: "Merchant requested immediate cancellation",
+      refund_status: "AUTOMATIC_ESCROW_RELEASE"
+    }, null, 2)}</code>`;
+    return;
+  }
+
+  if (text.toLowerCase().includes("where") || text.toLowerCase().includes("tracking")) {
+    intent = "TRACK_RIDER";
+    statusBadge.textContent = "Intent: TRACK_DELIVERY_RIDER";
+    jsonOutput.innerHTML = `<code>${JSON.stringify({
+      status: "LIVE_TELEMETRY_TRACKING",
+      order_id: "#TL-3901",
+      rider_id: "RIDER_BASHIR_42",
+      current_coords: { lat: 23.7808, lng: 90.4152 },
+      distance_remaining_km: 1.2,
+      eta_minutes: 6,
+      handshake_otp_required: true
+    }, null, 2)}</code>`;
+    return;
+  }
+
+  // Bulk order parse
+  statusBadge.textContent = "Intent: CREATE_BULK_ORDER";
+  jsonOutput.innerHTML = `<code>${JSON.stringify({
+    status: "PARSED_SUCCESS",
+    raw_prompt: text.substring(0, 60) + "...",
+    merchant_spatial_index: { lat: 23.7771, lng: 90.4056 },
+    postgis_matched_supplier: "SUPP_GULSHAN_01",
+    extracted_items: [
+      { sku: "RICE-MINIKET-50KG", quantity: 30, unit: "sack" },
+      { sku: "OIL-TEER-5L", quantity: 10, unit: "box" }
+    ],
+    assigned_rider_id: "RIDER_BASHIR_42",
+    handshake_otp: "849201",
+    total_estimated_bdt: 98500
+  }, null, 2)}</code>`;
+
+  window.showToast("DeepSeek Agentic order payload dispatched", "fa-solid fa-wand-magic-sparkles");
+};
+
+// --- LAB 3: Guided Mindfulness Breathing Engine ---
+let breathInterval = null;
+let isBreathingActive = false;
+let breathSessionSeconds = 0;
+let cycleCounter = 0;
+let currentBreathingMode = "box";
+
+const BREATH_MODES = {
+  box: {
+    phases: [
+      { text: "Inhale Slowly", sub: "Deep belly inhale", duration: 4, className: "inhale", freq: 440 },
+      { text: "Hold Breath", sub: "Keep chest expanded", duration: 4, className: "inhale", freq: 520 },
+      { text: "Exhale Gently", sub: "Release tension", duration: 4, className: "exhale", freq: 390 },
+      { text: "Hold & Rest", sub: "Complete stillness", duration: 4, className: "exhale", freq: 330 }
+    ]
+  },
+  relax: {
+    phases: [
+      { text: "Inhale (Nose)", sub: "Calm 4s breath", duration: 4, className: "inhale", freq: 440 },
+      { text: "Deep Hold", sub: "Retain air 7s", duration: 7, className: "inhale", freq: 550 },
+      { text: "Exhale (Mouth)", sub: "Whoosh exhale 8s", duration: 8, className: "exhale", freq: 330 }
+    ]
+  },
+  coherent: {
+    phases: [
+      { text: "Inhale", sub: "Smooth rhythm", duration: 5, className: "inhale", freq: 460 },
+      { text: "Exhale", sub: "Heart coherence", duration: 5, className: "exhale", freq: 370 }
+    ]
+  }
+};
+
+function initBreathingLab() {
   const breathCircle = document.getElementById("breathing-circle");
   const breathText = document.getElementById("breathing-text");
+  const breathSub = document.getElementById("breathing-sub");
   const breathTimer = document.getElementById("breathing-timer");
   const breathBtn = document.getElementById("btn-toggle-breath");
+  const cycleCountEl = document.getElementById("cycle-count");
+  const cycleTimeEl = document.getElementById("cycle-time");
+  const cycleBarFill = document.getElementById("cycle-bar-fill");
 
-  let breathInterval = null;
-  let isBreathingActive = false;
+  if (!breathBtn) return;
 
-  const breathPhases = [
-    { text: "Inhale Slowly", duration: 4, className: "inhale" },
-    { text: "Hold Breath", duration: 4, className: "inhale" },
-    { text: "Exhale Gently", duration: 4, className: "exhale" },
-    { text: "Hold & Rest", duration: 4, className: "exhale" }
-  ];
-
-  if (breathBtn && breathCircle) {
-    breathBtn.addEventListener("click", () => {
-      if (isBreathingActive) {
-        // Stop session
-        clearInterval(breathInterval);
-        isBreathingActive = false;
-        breathCircle.className = "breathing-circle";
-        breathText.textContent = "Inhale";
-        breathTimer.textContent = "4s";
-        breathBtn.innerHTML = `<i class="fa-solid fa-play"></i> Start Session`;
-      } else {
-        // Start session
-        isBreathingActive = true;
-        breathBtn.innerHTML = `<i class="fa-solid fa-stop"></i> Stop Session`;
-        runBreathingCycle();
-      }
-    });
-  }
+  breathBtn.addEventListener("click", () => {
+    if (isBreathingActive) {
+      clearInterval(breathInterval);
+      isBreathingActive = false;
+      breathCircle.className = "breathing-circle";
+      breathText.textContent = "Inhale";
+      breathSub.textContent = "Expand lungs slowly";
+      breathTimer.textContent = "4s";
+      breathBtn.innerHTML = `<i class="fa-solid fa-play"></i> Start Guided Session`;
+      window.showToast("Breathing session ended", "fa-solid fa-pause");
+    } else {
+      isBreathingActive = true;
+      breathSessionSeconds = 0;
+      cycleCounter = 0;
+      breathBtn.innerHTML = `<i class="fa-solid fa-stop"></i> Stop Guided Session`;
+      runBreathingCycle();
+      window.showToast("Guided breathing started", "fa-solid fa-heart-pulse");
+    }
+  });
 
   function runBreathingCycle() {
-    let currentPhaseIndex = 0;
-    let secondsLeft = breathPhases[0].duration;
+    const config = BREATH_MODES[currentBreathingMode];
+    let phaseIndex = 0;
+    let secondsLeft = config.phases[0].duration;
 
     function applyPhase() {
-      const phase = breathPhases[currentPhaseIndex];
+      const phase = config.phases[phaseIndex];
       breathText.textContent = phase.text;
+      breathSub.textContent = phase.sub;
       breathTimer.textContent = `${secondsLeft}s`;
       breathCircle.className = `breathing-circle ${phase.className}`;
+      playTone(phase.freq, 0.15, "sine", 0.04);
     }
 
     applyPhase();
 
     breathInterval = setInterval(() => {
       secondsLeft--;
+      breathSessionSeconds++;
+
+      const mins = Math.floor(breathSessionSeconds / 60);
+      const secs = breathSessionSeconds % 60;
+      if (cycleTimeEl) cycleTimeEl.textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
       if (secondsLeft <= 0) {
-        currentPhaseIndex = (currentPhaseIndex + 1) % breathPhases.length;
-        secondsLeft = breathPhases[currentPhaseIndex].duration;
+        phaseIndex++;
+        if (phaseIndex >= config.phases.length) {
+          phaseIndex = 0;
+          cycleCounter++;
+          if (cycleCountEl) cycleCountEl.textContent = cycleCounter;
+        }
+        secondsLeft = config.phases[phaseIndex].duration;
       }
+
       applyPhase();
+
+      // Progress bar fill calculation
+      if (cycleBarFill) {
+        const totalPhasesDuration = config.phases.reduce((acc, p) => acc + p.duration, 0);
+        const percent = ((breathSessionSeconds % totalPhasesDuration) / totalPhasesDuration) * 100;
+        cycleBarFill.style.width = `${percent}%`;
+      }
     }, 1000);
   }
 }
 
+window.setBreathingMode = function(modeKey) {
+  currentBreathingMode = modeKey;
+  const buttons = document.querySelectorAll(".breathing-mode-selector .preset-btn");
+  buttons.forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-bmode") === modeKey);
+  });
+  playTone(520, 0.04, "sine");
+  window.showToast(`Switched technique to ${modeKey.toUpperCase()}`, "fa-solid fa-lungs");
+};
+
 // ==========================================================================
-// 9. PROJECT DEEP-DIVE MODAL CONTROLLER
+// 13. PROJECT DEEP-DIVE MODAL CONTROLLER
 // ==========================================================================
 
 window.openProjectModal = function(projectId) {
@@ -652,9 +1385,11 @@ window.openProjectModal = function(projectId) {
   const content = document.getElementById("modal-content");
   if (!modal || !content) return;
 
+  playTone(600, 0.06, "triangle");
+
   content.innerHTML = `
     <div class="modal-header">
-      <span class="modal-category-badge">${escapeHtml(project.badge)} // Architecture Specification</span>
+      <span class="modal-category-badge">${escapeHtml(project.badge)} // Engineering Architecture</span>
       <h2 class="modal-title">${escapeHtml(project.title)}</h2>
       <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="modal-repo-link">
         <i class="fa-brands fa-github"></i> ${escapeHtml(project.repoName)}
@@ -663,16 +1398,16 @@ window.openProjectModal = function(projectId) {
 
     <div class="modal-section">
       <h4><i class="fa-solid fa-book-open"></i> Project Overview</h4>
-      <p style="color: var(--text-secondary); line-height: 1.6;">${escapeHtml(project.overview)}</p>
+      <p style="color: var(--text-secondary); line-height: 1.65;">${escapeHtml(project.overview)}</p>
     </div>
 
     <div class="modal-section">
-      <h4><i class="fa-solid fa-sitemap"></i> System Architecture Flow</h4>
+      <h4><i class="fa-solid fa-sitemap"></i> System Architecture & Pipeline</h4>
       <pre class="modal-code-block"><code>${escapeHtml(project.architecture)}</code></pre>
     </div>
 
     <div class="modal-section">
-      <h4><i class="fa-solid fa-brain"></i> Concrete Skills & Knowledge Acquired</h4>
+      <h4><i class="fa-solid fa-brain"></i> Concrete Skills & Competencies Acquired</h4>
       <div class="modal-skills-box">
         <ul class="modal-skills-list">
           ${project.skillsLearned.map(sk => `<li><i class="fa-solid fa-circle-check"></i> ${escapeHtml(sk)}</li>`).join("")}
@@ -696,9 +1431,12 @@ window.openProjectModal = function(projectId) {
 
     <div class="modal-actions-footer">
       <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <i class="fa-brands fa-github"></i> Inspect GitHub Repository
+        <i class="fa-brands fa-github"></i> Open Repository
       </a>
-      ${project.liveDemoUrl ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live App</a>` : ''}
+      <button class="btn btn-secondary" onclick="window.copyToClipboard('git clone ${project.githubUrl}.git', 'git clone command copied!')">
+        <i class="fa-solid fa-terminal"></i> Copy Clone Command
+      </button>
+      ${project.liveDemoUrl ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live App</a>` : ''}
     </div>
   `;
 
@@ -725,17 +1463,10 @@ function initModalListeners() {
       }
     });
   }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal && modal.classList.contains("active")) {
-      modal.classList.remove("active");
-      document.body.style.overflow = "auto";
-    }
-  });
 }
 
 // ==========================================================================
-// 10. REAL-TIME GITHUB API SYNC
+// 14. REAL-TIME GITHUB REST API TELEMETRY
 // ==========================================================================
 
 async function fetchGitHubProfile() {
@@ -746,22 +1477,21 @@ async function fetchGitHubProfile() {
 
   try {
     const userRes = await fetch("https://api.github.com/users/kazi343534");
-    if (!userRes.ok) throw new Error("GitHub rate limit or offline");
+    if (!userRes.ok) throw new Error("Offline or Rate Limited");
 
     const userData = await userRes.json();
 
     if (statRepos) statRepos.textContent = userData.public_repos || 5;
     if (statFollowers) statFollowers.textContent = userData.followers || 2;
-    if (metricRepos) metricRepos.textContent = `${userData.public_repos || 5}+`;
-    if (syncStatus) syncStatus.textContent = "Live Synced with GitHub";
+    if (metricRepos) metricRepos.textContent = userData.public_repos || 5;
+    if (syncStatus) syncStatus.textContent = "Live Synced with GitHub REST API";
   } catch (err) {
-    console.warn("GitHub API fallback active:", err.message);
-    if (syncStatus) syncStatus.textContent = "Cached Repository Metadata";
+    if (syncStatus) syncStatus.textContent = "Connected (Cached Metadata)";
   }
 }
 
 // ==========================================================================
-// 11. THEME & MOBILE TOGGLE
+// 15. THEME & MOBILE TOGGLE & SHORTCUTS
 // ==========================================================================
 
 function initThemeToggle() {
@@ -769,24 +1499,25 @@ function initThemeToggle() {
   if (!toggleBtn) return;
 
   const currentTheme = localStorage.getItem("kazi_theme") || "dark";
-  document.documentElement.setAttribute("data-theme", currentTheme);
-  updateThemeIcon(currentTheme);
+  applyTheme(currentTheme);
 
   toggleBtn.addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const nextTheme = isDark ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", nextTheme);
+    applyTheme(nextTheme);
     localStorage.setItem("kazi_theme", nextTheme);
-    updateThemeIcon(nextTheme);
+    playTone(550, 0.05, "sine");
+    window.showToast(`Theme switched to ${nextTheme.toUpperCase()}`, nextTheme === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun");
   });
 }
 
-function updateThemeIcon(theme) {
-  const toggleBtn = document.getElementById("theme-toggle");
-  if (!toggleBtn) return;
-  toggleBtn.innerHTML = theme === "dark" 
-    ? `<i class="fa-solid fa-sun"></i>` 
-    : `<i class="fa-solid fa-moon"></i>`;
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.body.className = `theme-${theme}`;
+  const icon = document.getElementById("theme-icon");
+  if (icon) {
+    icon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  }
 }
 
 function initMobileMenu() {
@@ -796,6 +1527,7 @@ function initMobileMenu() {
   if (toggle && links) {
     toggle.addEventListener("click", () => {
       links.classList.toggle("mobile-open");
+      playTone(400, 0.03, "sine");
     });
 
     links.querySelectorAll("a").forEach(link => {
@@ -806,13 +1538,50 @@ function initMobileMenu() {
   }
 }
 
-// Contact Form submission feedback
+function initKeyboardShortcuts() {
+  document.addEventListener("keydown", (e) => {
+    // Escape closes modal
+    if (e.key === "Escape") {
+      const modal = document.getElementById("project-modal");
+      if (modal && modal.classList.contains("active")) {
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+    }
+
+    // '/' triggers skill search
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      e.preventDefault();
+      const skillSearch = document.getElementById("skill-search");
+      if (skillSearch) {
+        skillSearch.focus();
+        skillSearch.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    // 't' or 'T' toggles theme
+    if ((e.key === "t" || e.key === "T") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      const themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) themeBtn.click();
+    }
+
+    // 'm' or 'M' toggles sound
+    if ((e.key === "m" || e.key === "M") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      const soundBtn = document.getElementById("sound-toggle");
+      if (soundBtn) soundBtn.click();
+    }
+  });
+}
+
+// Contact Form submission handler
 window.handleContactSubmit = function() {
   const status = document.getElementById("contact-status-msg");
   const form = document.getElementById("contact-form");
   if (status) {
     status.style.color = "var(--accent-emerald)";
-    status.innerHTML = `<i class="fa-solid fa-check-circle"></i> Thank you! Your inquiry has been received. I will respond promptly.`;
+    status.innerHTML = `<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been received. I will reply promptly.`;
+    playTone(900, 0.1, "sine");
+    window.showToast("Message sent successfully!", "fa-solid fa-paper-plane");
     if (form) form.reset();
   }
 };
@@ -827,3 +1596,28 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }
+
+// ==========================================================================
+// 16. INITIALIZATION ENTRY POINT
+// ==========================================================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  initBackgroundCanvas();
+  initCustomCursor();
+  init3DCardTilt();
+  initScrollProgress();
+  initAudioEngine();
+  initTypingAnimation();
+  initTerminalShell();
+  renderProjects("all");
+  initProjectSearchAndFilters();
+  renderSkillsCategoryGrid("all");
+  renderSkillsMatrixTable();
+  initSkillsInteractions();
+  initLabsEngine();
+  initThemeToggle();
+  initMobileMenu();
+  fetchGitHubProfile();
+  initModalListeners();
+  initKeyboardShortcuts();
+});
