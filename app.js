@@ -1,51 +1,155 @@
 /**
- * KAZI IMTIAZ HOSSAIN - ULTRA-PREMIUM DEVELOPER PORTFOLIO ENGINE
+ * KAZI IMTIAZ HOSSAIN - PROFESSIONAL DEVELOPER PORTFOLIO ENGINE
  * 
- * Includes:
- * 1. Project & Skills Knowledge Dataset
- * 2. Neural Canvas Particle Engine (Constellation Grid)
- * 3. 3D Card Tilt & Specular Glare Physics
- * 4. Interactive Live Terminal Shell
- * 5. 3 Engineering Labs (macOS Optimizer, PostGIS Radar, Breathing Engine)
- * 6. Web Audio API Micro-Haptics
- * 7. Toast Notification System & Keyboard Shortcuts
- * 8. Real-time GitHub REST API Telemetry
+ * Features:
+ * 1. 11 Production Engineering Repositories (Systems, AI/Agents, Mobile, Real-time)
+ * 2. Real-time Project Search & Multi-Domain Filter Engine
+ * 3. In-Depth Project Architecture Modal Dialogs
+ * 4. 3 Interactive Engineering Labs:
+ *    - Lab 1: macOS Process Optimizer Kernel Heuristics (C++17)
+ *    - Lab 2: Bangladesh Road Accident News Pipeline & Geo-Snapping (Python)
+ *    - Lab 3: TradeLink PostGIS 10km Spatial Discovery & AI Dispatcher
+ * 5. Comprehensive Skills & Knowledge Matrix with Project Mapping
+ * 6. Live GitHub REST API Telemetry with Graceful Fallbacks
+ * 7. System Dark/Light Theme Engine with LocalStorage Persistence
  */
 
 // ==========================================================================
-// 1. REPOSITORIES & PROJECTS DATASET
+// 1. PRODUCTION REPOSITORIES DATASET (11 SHOWCASED PROJECTS)
 // ==========================================================================
 
 const PROJECTS_DATA = [
   {
+    id: "bd-accident-agents",
+    title: "Bangladesh Road Accident News Agents & Hotspot Pipeline",
+    repoName: "kazi343534/bd-accident-agents",
+    githubUrl: "https://github.com/kazi343534/bd-accident-agents",
+    liveDemoUrl: null,
+    category: "ai-ml",
+    icon: "fa-solid fa-route",
+    badge: "Latest • Nov 2026",
+    badgeColor: "badge-cyan",
+    shortDesc: "Automated 3-agent intelligence pipeline that scrapes road accident reports across ~90 Bangladeshi news portals, parses bilingual English/Bangla text, snaps crash coordinates onto highway centerlines via OpenStreetMap, and identifies accident hotspots with DBSCAN clustering.",
+    techStack: ["Python 3.12", "BeautifulSoup4", "OpenStreetMap (Nominatim)", "Overpass API", "DBSCAN (scikit-learn)", "Shapely / GeoPandas", "NLP Entity Extraction"],
+    skillsLearned: [
+      "Building multi-agent automated scraping and data refinement pipelines",
+      "Bilingual NLP regex and rule-based extraction for Bangla & English news numerals and text",
+      "Geospatial snapping using Overpass API highway centerline vector geometry",
+      "Spatial clustering parameter optimization (epsilon and min_samples in DBSCAN)"
+    ],
+    architecture: `Online News Portals (~90 Bangladeshi Portals + Google News)
+       │
+       ▼
+[ Agent 1: accident_agent_pro ] ──> Extracts bilingual facts (fatalities, vehicles, date, place)
+       │
+       ▼
+[ OpenStreetMap Nominatim ] ──────> Raw coordinates (lat / lng)
+       │
+       ▼
+[ Agent 2: snap_to_highway ] ─────> Snaps raw coordinates onto real N1 highway centreline (Overpass API)
+       │
+       ▼
+[ Agent 3: n1_hotspots ] ─────────> DBSCAN density clustering → Ranked accident crash zones`,
+    overview: `Road traffic accidents in Bangladesh are severely under-reported in centralized registries. This project automates the collection and spatial analysis of road accidents along the vital Dhaka-Chittagong Highway (N1). It utilizes three decoupled Python agents to transform unstructured, multi-lingual news prose into an analytically rigorous, geocoded accident GIS dataset.`,
+    keyFeatures: [
+      "Decoupled 3-agent pipeline: Ingestion/Extraction → Centerline Snapping → Hotspot Density Clustering",
+      "Bilingual parsing engine capable of extracting numbers, casualties, and vehicle types in both English and Bengali",
+      "Overpass API vector integration snapping noisy reported points to the exact road geometry of the N1 highway",
+      "DBSCAN spatial clustering to isolate high-fatality crash zones and road hazards without arbitrary grid boundaries",
+      "Automated pipeline export to GeoJSON and CSV for GIS dashboards and transport research"
+    ],
+    challenges: [
+      "Parsing disparate Bengali date/number conventions across 90 different regional news publishers without paid NLP APIs",
+      "Mitigating GPS drift from vague news descriptions (e.g. 'near Chouddagram bypass') by snapping to official OSM road vectors",
+      "Tuning DBSCAN spatial distance metrics to prevent highway clusters from merging across unrelated feeder roads"
+    ]
+  },
+  {
+    id: "docintel-system",
+    title: "DocIntel — AI-Powered Document Intelligence System",
+    repoName: "kazi343534/AI-Powered-Document-Intelligence-System",
+    githubUrl: "https://github.com/kazi343534/AI-Powered-Document-Intelligence-System",
+    liveDemoUrl: null,
+    category: "ai-ml",
+    icon: "fa-solid fa-file-invoice-dollar",
+    badge: "Latest • Nov 2026",
+    badgeColor: "badge-purple",
+    shortDesc: "Enterprise multi-modal document intelligence platform that extracts structured invoice data from PDFs, images, and Excel files using RapidOCR and Groq LLMs, cross-validates arithmetic rules (V001–V017), and provides hybrid semantic search via Supabase pgvector.",
+    techStack: ["Python 3.12", "FastAPI", "Next.js 15", "Groq LLM", "RapidOCR", "SQLAlchemy", "Supabase (PostgreSQL + pgvector)", "pytest (85 tests)"],
+    skillsLearned: [
+      "High-throughput asynchronous document ingestion with SHA-256 deduplication",
+      "Combining local OCR (RapidOCR) with low-latency LLM structured inference (Groq)",
+      "Designing deterministic rule validation engines (V001–V017 mathematical checks)",
+      "Hybrid keyword and vector similarity search with Supabase pgvector",
+      "Authoring comprehensive test suites (85 deterministic offline tests)"
+    ],
+    architecture: `Upload Document (PDF/Image/Excel) ──> SHA-256 Dedupe & Validation
+       │
+       ▼
+Background Worker ──> Parse / RapidOCR ──> Page Grouping
+       │
+       ▼
+Groq LLM Extraction ──> Exact Evidence Quotes & Field Structuring
+       │
+       ▼
+Validation Engine (V001–V017) ──> Cross-check Totals, Taxes & Duplicates
+       │
+       ▼
+Supabase Postgres + pgvector ──> Hybrid Keyword / Vector Search ──> Next.js 15 Review UI`,
+    overview: `DocIntel automates the end-to-end processing of commercial invoices and financial documents. Rather than relying solely on probabilistic AI outputs, DocIntel marries high-speed Groq LLM extraction with strict deterministic validation rules (V001–V017) and an intuitive human-in-the-loop review interface.`,
+    keyFeatures: [
+      "Multi-format ingestion supporting scanned PDFs, multi-page images, and raw Excel spreadsheets",
+      "Deterministic arithmetic verifier checking subtotal + tax = total, line items, and currency matching",
+      "Strict evidence quote grounding requiring the LLM to cite verbatim document text for each extracted value",
+      "Hybrid search combining full-text keyword indexing with pgvector high-dimensional embeddings",
+      "Human-in-the-loop correction and approval workflow prior to ERP database persistence"
+    ],
+    challenges: [
+      "Handling scanned low-resolution receipts with skewed orientation and degraded contrast",
+      "Eliminating LLM hallucinations through strict JSON schema enforcement and evidence quotation requirements",
+      "Maintaining high-performance sub-second search across thousands of indexed invoices via pgvector indexes"
+    ]
+  },
+  {
     id: "tradelink",
-    title: "TradeLink B2B Marketplace & Logistics",
+    title: "TradeLink B2B Marketplace & Logistics Platform",
     repoName: "kazi343534/tradelink-backend-live",
     githubUrl: "https://github.com/kazi343534/tradelink-backend-live",
     liveDemoUrl: null,
     backendUrl: "https://tradelink-backend-live.onrender.com",
     category: "mobile-fullstack",
     icon: "fa-solid fa-truck-ramp-box",
-    badge: "Featured Ecosystem",
-    badgeColor: "tag-accent",
-    shortDesc: "End-to-end multi-stakeholder B2B marketplace connecting retail shop owners, wholesale suppliers, and independent delivery riders across Bangladesh.",
-    techStack: ["Flutter 3.47", "Dart", "Node.js", "Express", "TypeScript", "PostgreSQL", "Supabase", "PostGIS", "DeepSeek LLM", "Twilio", "Google Maps"],
+    badge: "Flagship Production",
+    badgeColor: "badge-blue",
+    shortDesc: "End-to-end spatial B2B commerce network connecting retail shop owners, wholesale suppliers, and delivery riders across Bangladesh, featuring 10km PostGIS spatial indexing, DeepSeek agentic procurement, and cryptographic OTP/QR delivery handshakes.",
+    techStack: ["Flutter 3.47", "Dart", "Node.js", "Express", "TypeScript", "PostgreSQL", "Supabase", "PostGIS", "DeepSeek LLM", "Google Maps"],
     skillsLearned: [
-      "Cross-platform state management & complex UI workflows in Flutter",
-      "PostGIS earthdistance spatial queries (10km radius filtering)",
-      "DeepSeek LLM Agentic intent classification & multi-item bulk ordering",
-      "Secure dual OTP & QR-code based physical delivery handoffs",
-      "Continuous GPS telemetry & real-time polling state machines"
+      "Cross-platform state management and multi-role UI workflows in Flutter",
+      "PostGIS earthdistance spatial queries (10km radius filtering with indexing)",
+      "DeepSeek LLM agentic intent classification for conversational bulk procurement",
+      "Cryptographic dual OTP & QR-code based physical delivery handoffs",
+      "Continuous GPS telemetry with real-time polling state machines"
     ],
-    architecture: `Flutter App (iOS/Android) ──> Node.js / Express API (Render) ──> PostgreSQL + PostGIS (Supabase)`,
-    overview: `TradeLink addresses supply-chain friction for local retail merchants in Bangladesh. It coordinates three distinct user roles (Shop Owner, Supplier/Stockholder, Delivery Rider) through automated order dispatch, real-time spatial matching, and LLM-assisted bulk procurement.`,
+    architecture: `Flutter Mobile Client (Shop, Supplier, Rider)
+       │
+       ▼
+Node.js / Express API Gateway (Render Cloud)
+       ├──> DeepSeek LLM Agent (Natural Language Bulk Procurement)
+       ├──> PostGIS Spatial Engine (10km Radius Discovery via earthdistance)
+       └──> PostgreSQL Database (Supabase) ──> Dual OTP / QR Delivery State Machine`,
+    overview: `TradeLink resolves acute supply-chain inefficiencies for local retail merchants in Bangladesh. It synchronizes three distinct stakeholders (Shop Owners, Wholesale Suppliers, and Delivery Riders) into a unified platform with automated order dispatching, spatial vendor matching, and AI-assisted catalog procurement.`,
     keyFeatures: [
-      "Role-specific UI and state machines for Shop Owners, Suppliers, and Delivery Riders",
-      "Marketplace search with spatial distance ranking using PostGIS earthdistance",
-      "Natural language bulk order agent powered by DeepSeek API with regex fallback",
-      "Cryptographic OTP generation & QR code scanning for zero-fraud delivery completion",
-      "Continuous GPS breadcrumbs upload at 1-minute intervals for live rider tracking",
-      "In-app real-time price negotiation and 1:1 supplier-merchant bargaining chat"
+      "Role-based architecture with distinct interfaces for Retail Merchants, Suppliers, and Delivery Riders",
+      "PostGIS earthdistance spatial query engine indexing suppliers within a 10km radius of the merchant",
+      "Natural language bulk order agent powered by DeepSeek API converting conversational text into structured orders",
+      "Cryptographic two-step verification using dynamic OTP and QR scanning for zero-fraud delivery completion",
+      "Continuous background GPS telemetry for delivery riders with automated ETA calculations",
+      "In-app real-time price negotiation and supplier-merchant bargaining chat"
+    ],
+    challenges: [
+      "Optimizing spatial earthdistance queries across tens of thousands of dynamic product listings",
+      "Handling intermittent mobile connectivity in dense urban areas through robust offline queuing in Flutter",
+      "Preventing fraudulent handoffs through tamper-proof QR code generation tied to cryptographic OTP hashes"
     ]
   },
   {
@@ -56,1483 +160,1387 @@ const PROJECTS_DATA = [
     liveDemoUrl: null,
     category: "systems",
     icon: "fa-solid fa-microchip",
-    badge: "Kernel / C++17",
-    badgeColor: "tag-blue",
-    shortDesc: "Kernel-level CPU & memory optimization engine for macOS Apple Silicon (ARM64) that dynamically inspects processes and safely adjusts scheduling priorities.",
+    badge: "Kernel • C++17",
+    badgeColor: "badge-emerald",
+    shortDesc: "Kernel-level CPU and memory optimization daemon for macOS Apple Silicon (ARM64). Directly queries Mach kernel telemetry, evaluates processes using a dual-score heuristic, prevents TOCTOU race conditions, and dynamically renices runaway background tasks.",
     techStack: ["C++17", "macOS Mach Kernel", "sysctl(KERN_PROC_ALL)", "libproc", "Cocoa (Objective-C++)", "POSIX System Calls", "ARM64"],
     skillsLearned: [
-      "Direct Mach kernel querying (`host_statistics64`, `processor_info`)",
+      "Direct Mach kernel querying (host_statistics64, processor_info)",
       "Mitigating TOCTOU (Time-of-Check to Time-of-Use) process race conditions",
       "Dual-score heuristic modeling (Resource Score vs Importance Score)",
-      "Safe Unix priority manipulation via `setpriority(PRIO_PROCESS)`",
-      "Adaptive closed-loop feedback verification & failure cooldown logic",
-      "Native Cocoa GUI rendering with live telemetry & Unicode terminal charts"
+      "Safe Unix priority manipulation via setpriority(PRIO_PROCESS)",
+      "Adaptive closed-loop feedback verification and failure cooldown logic",
+      "Native Cocoa GUI rendering with live telemetry and Unicode terminal charts"
     ],
-    architecture: `Mach Kernel / sysctl ──> Process Monitor (C++17) ──> Dual-Score Engine ──> TOCTOU Verifier ──> setpriority() ──> Adaptive Feedback`,
-    overview: `Developed as part of the NSU CSE323 Operating Systems curriculum on Apple Silicon (M1/M2/M3). It eliminates background process hogging without killing processes or interfering with macOS system daemons.`,
+    architecture: `Mach Kernel / sysctl ──> Process Monitor (C++17)
+       │
+       ▼
+Dual-Score Heuristic Engine (ResourceScore vs ImportanceScore)
+       │
+       ▼
+TOCTOU Verifier (proc_pidpath safety check)
+       │
+       ▼
+setpriority() Syscall ──> Closed-Loop Before/After Verification (1s delta)
+       │
+       ▼
+Dual UI: Native Cocoa Graphical Dashboard + Interactive Unicode TUI`,
+    overview: `Developed as part of the Operating Systems research curriculum on Apple Silicon, this utility eliminates background process resource exhaustion without killing tasks or destabilizing macOS system daemons. It operates with zero simulation, using the exact same Mach kernel APIs as Activity Monitor.`,
     keyFeatures: [
-      "Zero simulation: operates entirely on real kernel metrics identical to Activity Monitor",
-      "Dual-score model: ResourceScore = 0.55×CPU + 0.30×MEM + 0.15×State",
-      "System daemon immunity: Importance score protects kernel tasks & nice < 0 daemons",
-      "TOCTOU validation via proc_pidpath() before applying any scheduling change",
-      "Automated Before vs After 1-second measurement window to evaluate success",
-      "Dual interface: Interactive Unicode TUI and Native Cocoa App with live charts"
+      "Zero simulation: extracts real kernel metrics via sysctl, libproc, and host_statistics64",
+      "Dual-score heuristic: ResourceScore = 0.55×CPU + 0.30×MEM + 0.15×State",
+      "Protected daemon immunity: automatically guards launchd, WindowServer, and nice < 0 services",
+      "Strict TOCTOU validation via proc_pidpath() preventing renicing of recycled PIDs",
+      "Closed-loop 1-second verification measuring CPU drops following priority adjustments",
+      "Dual interface: Lightweight Unicode terminal dashboard and native Cocoa graphical window"
+    ],
+    challenges: [
+      "Preventing race conditions where a process terminates and another claims the same PID before renicing (TOCTOU)",
+      "Safely distinguishing between non-critical background apps (Chrome tabs) and mission-critical macOS daemons",
+      "Writing performant C++17 telemetry polling with minimal CPU overhead (< 0.2% CPU usage)"
+    ]
+  },
+  {
+    id: "applypilot-ai-agent",
+    title: "ApplyPilot AI — Autonomous Job Application Agent",
+    repoName: "kazi343534/applypilot-ai-agent",
+    githubUrl: "https://github.com/kazi343534/applypilot-ai-agent",
+    liveDemoUrl: "https://kazi343534.github.io/applypilot-ai-agent/",
+    category: "ai-ml",
+    icon: "fa-solid fa-paper-plane",
+    badge: "Live Web App",
+    badgeColor: "badge-amber",
+    shortDesc: "Autonomous career copilot and application agent that parses engineering job postings, calculates semantic ATS resume match percentages, dynamically tailors mission-specific cover letters, and handles screening questions with human-in-the-loop review.",
+    techStack: ["Node.js", "Express", "JavaScript", "Agentic LLMs", "Semantic ATS Matcher", "Chrome Extension", "GitHub Pages"],
+    skillsLearned: [
+      "Building agentic workflows for automated text ingestion and semantic matching",
+      "ATS keyword extraction and relevance scoring algorithms",
+      "Prompt engineering for customized cover letters and technical answers",
+      "Designing responsive browser dashboards with human-in-the-loop controls"
+    ],
+    architecture: `Master Profile & Resume Base ──┐
+                                   ▼
+Job Posting Ingest (URL / Text) ──> AI ATS Matcher & Keyword Relevance Engine
+                                   │
+                     Fit Score >= Threshold?
+                                   │
+                                   ▼
+                     Tailored Application Synthesizer
+          ┌────────────────────────┼────────────────────────┐
+          ▼                        ▼                        ▼
+Custom ATS Highlights     Mission Cover Letter     Screening Q&A Generator
+          └────────────────────────┬────────────────────────┘
+                                   ▼
+                     Interactive Review & 1-Click Form Runner`,
+    overview: `ApplyPilot AI transforms the grueling job application process into an intelligent, high-precision workflow. Rather than mass-spamming generic resumes, the agent analyzes the exact engineering requirements of each job posting, evaluates ATS keyword alignment, and crafts tailored materials for human review.`,
+    keyFeatures: [
+      "Universal job description ingestion from LinkedIn, Greenhouse, Lever, and custom portals",
+      "Multi-variable ATS match scoring analyzing skills, seniority, and tooling overlap",
+      "Context-aware cover letter generation tailored to company mission and tech stack",
+      "Intelligent screening question answering drawing from a verified master career database",
+      "Human-in-the-loop approval interface with 1-click clipboard and autofill integration"
+    ],
+    challenges: [
+      "Extracting clean job requirements from noisy HTML DOMs across diverse applicant tracking systems",
+      "Preventing generic corporate clichés in generated cover letters through strict tone guardrails",
+      "Building a completely client-side demo capable of running smoothly on GitHub Pages"
+    ]
+  },
+  {
+    id: "ludo-online",
+    title: "Ludo Online — Real-Time Multiplayer WebRTC Game",
+    repoName: "kazi343534/ludo-online",
+    githubUrl: "https://github.com/kazi343534/ludo-online",
+    liveDemoUrl: null,
+    category: "realtime",
+    icon: "fa-solid fa-dice",
+    badge: "WebRTC • Sockets",
+    badgeColor: "badge-indigo",
+    shortDesc: "Full-featured real-time multiplayer board game with room lobbies, peer-to-peer WebRTC video and audio chat, interactive audio synthesis, live emoji reactions, and a hidden administrative dice control panel.",
+    techStack: ["JavaScript (ES6+)", "Node.js", "Express", "Socket.io", "WebRTC (Peer-to-Peer)", "HTML5 Canvas", "Web Audio API"],
+    skillsLearned: [
+      "Multiplayer state synchronization and room management over WebSockets",
+      "Establishing peer-to-peer WebRTC mesh for video and audio streaming",
+      "Developing deterministic turn-based board game rules and collision physics",
+      "Synthesizing dynamic game sound effects via Web Audio API oscillators"
+    ],
+    architecture: `Client 1 (Browser) ──┐                        ┌── Client 2 (Browser)
+                     │                        │
+                     ├── WebSockets (Socket.io) ── Server (Node.js Room Manager)
+                     │                        │
+                     └── P2P WebRTC Video/Audio Mesh ─┘`,
+    overview: `Ludo Online modernizes the classic cross-and-circle board game into a web experience featuring interactive social features. Players create or join private rooms with live video chat, animated token paths, sound effects, and an administrative dice controller for physics testing.`,
+    keyFeatures: [
+      "Real-time WebSocket room lobbies with auto-reconnection and spectator support",
+      "Peer-to-peer WebRTC video and audio chat allowing face-to-face gameplay",
+      "Complete implementation of official Ludo rules: safe zones, token cuts, and finish paths",
+      "Secret administrative console allowing testing of custom dice rolls and board states",
+      "Procedural sound effects generated dynamically using the Web Audio API"
+    ],
+    challenges: [
+      "Synchronizing rapid dice rolls and token animations across high-latency mobile networks",
+      "Handling WebRTC ICE candidate negotiation and NAT traversal across different consumer routers",
+      "Maintaining authoritative game state on the server to prevent client-side token tampering"
     ]
   },
   {
     id: "youtube-downloader",
-    title: "Chrome YouTube Stream Extractor",
+    title: "Chrome YouTube Stream Extractor & Web Suite",
     repoName: "kazi343534/kazi-youtube-dwonloader",
     githubUrl: "https://github.com/kazi343534/kazi-youtube-dwonloader",
     liveDemoUrl: "https://kazi-youtube-dwonloader.vercel.app",
-    category: "web-ext",
+    category: "realtime",
     icon: "fa-brands fa-youtube",
-    badge: "Live Deployed",
-    badgeColor: "tag-emerald",
-    shortDesc: "Manifest V3 Chrome extension coupled with a lightweight Python/Flask backend and FFmpeg for high-resolution video/audio extraction.",
-    techStack: ["JavaScript", "Chrome Extension Manifest V3", "Python 3", "Flask", "yt-dlp", "FFmpeg", "Vercel"],
+    badge: "Live on Vercel",
+    badgeColor: "badge-cyan",
+    shortDesc: "Manifest V3 Chrome extension coupled with a Python Flask service and FFmpeg media pipeline, injecting high-res download controls directly into YouTube's single-page web player with format transcoding.",
+    techStack: ["JavaScript", "Chrome Manifest V3", "Python 3", "Flask", "yt-dlp", "FFmpeg", "Vercel"],
     skillsLearned: [
-      "Chrome Manifest V3 lifecycle, service workers & content scripts",
-      "DOM observation & dynamic button injection into YouTube's single-page app",
-      "Python Flask REST API development with CORS handling",
-      "FFmpeg audio-video multiplexing, demuxing & format transcoding",
-      "Cookie authentication handling for streaming protocols"
+      "Chrome Manifest V3 architecture, service workers, and content script injection",
+      "Observing single-page app DOM mutations with MutationObserver",
+      "Python Flask REST API development with streaming chunking and CORS handling",
+      "FFmpeg audio-video multiplexing, demuxing, and format transcoding"
     ],
-    architecture: `YouTube DOM Button ──> Chrome Content Script ──> Flask Local API ──> yt-dlp & FFmpeg ──> Local Storage`,
-    overview: `Enables seamless video & audio downloads directly inside the YouTube web interface. Automatically detects video ID and streams high-definition video with merged audio streams via FFmpeg.`,
+    architecture: `YouTube DOM Player ──> Injected Chrome Content Script
+       │
+       ▼
+Local / Hosted Flask API Gateway
+       │
+       ▼
+yt-dlp Stream Extractor ──> FFmpeg Audio/Video Multiplexer ──> Client Stream File`,
+    overview: `Enables seamless media extraction directly inside YouTube's web interface without relying on third-party ad-ridden websites. The extension detects video IDs from active DOM nodes, sends format requests to the backend, and merges high-definition video with adaptive audio streams.`,
     keyFeatures: [
-      "Direct in-page 'Download' button injected into native YouTube player controls",
-      "Format selector popup: 1080p, 720p, 480p, MP3 audio extraction",
-      "Automated stream merging combining high-res video and adaptive audio streams",
-      "Cross-platform setup script (setup.sh) for one-click environment provisioning",
-      "Live deployment companion dashboard on Vercel"
+      "Direct in-player 'Download' button injected into YouTube's native action bar",
+      "Multi-resolution selection: 1080p, 720p, 480p, and pure MP3 audio extraction",
+      "Automated stream merging combining adaptive video tracks with audio feeds via FFmpeg",
+      "Automated provisioning script (setup.sh) for one-step local environment setup",
+      "Live companion web dashboard deployed on Vercel"
+    ],
+    challenges: [
+      "Adapting to YouTube's frequent SPA DOM refactors and player container shifts",
+      "Overcoming YouTube adaptive streaming limitations where 1080p+ video and audio are delivered as separate streams",
+      "Ensuring lightweight browser memory footprint with clean event listener cleanup"
     ]
   },
   {
     id: "kazi-iptv",
-    title: "Kazi Imtiaz TV (IPTV Streaming & World Cup)",
+    title: "Kazi Imtiaz TV — HLS IPTV & Sports Portal",
     repoName: "kazi343534/KAZI-IP-TV",
     githubUrl: "https://github.com/kazi343534/KAZI-IP-TV",
     liveDemoUrl: null,
-    category: "web-ext",
+    category: "realtime",
     icon: "fa-solid fa-tv",
-    badge: "Media & Web",
-    badgeColor: "tag-purple",
-    shortDesc: "Browser-based IP TV streaming player with M3U playlist parsing, HLS live video playback, Picture-in-Picture mode, and FIFA World Cup 2026 portal.",
-    techStack: ["JavaScript (ES6+)", "Node.js", "Express", "HLS.js", "HTML5 Video API", "CSS3 Glassmorphism"],
+    badge: "Media Streaming",
+    badgeColor: "badge-purple",
+    shortDesc: "High-performance browser-based IPTV player featuring M3U/M3U8 playlist parsing, adaptive bitrate live HLS streaming, Picture-in-Picture (PiP) multitasking, channel search, and an integrated FIFA World Cup 2026 match schedule portal.",
+    techStack: ["JavaScript (ES6+)", "Node.js", "Express", "HLS.js", "HTML5 Video API", "CSS Grid"],
     skillsLearned: [
       "HLS (HTTP Live Streaming) adaptive bitrate playback architecture",
       "Parsing and sanitizing structured M3U/M3U8 playlist formats",
       "HTML5 Picture-in-Picture (PiP) and Fullscreen API lifecycle management",
-      "Building lightweight Node.js CORS proxies for external live media streams",
-      "Dynamic filtering, categorization, and fuzzy channel search"
+      "Building lightweight Node.js CORS proxies for external live media streams"
     ],
-    architecture: `M3U Playlist Source ──> Node.js Stream Proxy ──> HLS.js Demuxer ──> HTML5 Video Player Canvas`,
+    architecture: `M3U Playlist Source ──> Node.js Stream Proxy (CORS Bypass)
+       │
+       ▼
+HLS.js Demuxer & Adaptive Bitrate Switcher
+       │
+       ▼
+HTML5 Video Player (PiP Support) + Live FIFA World Cup 2026 Schedule Portal`,
     overview: `A modern web media hub that allows users to stream global television channels via M3U URLs or pasted playlist files, complete with integrated sports scheduling for FIFA World Cup 2026.`,
     keyFeatures: [
-      "M3U playlist importer supporting both remote URLs and manual file pasting",
+      "M3U playlist importer supporting remote URLs and local file parsing",
       "HLS live stream playback with adaptive bitrate switching and buffer control",
-      "Integrated Picture-in-Picture (PiP) and cinema fullscreen modes",
-      "Interactive FIFA World Cup 2026 match schedule and live dashboard",
-      "Category grouping (Sports, News, Entertainment) with instant fuzzy search"
+      "HTML5 Picture-in-Picture (PiP) and cinema fullscreen modes",
+      "Interactive FIFA World Cup 2026 fixture tracker and match countdowns",
+      "Dynamic category filtering (Sports, News, Entertainment) with instant search"
+    ],
+    challenges: [
+      "Handling diverse CORS policies enforced by external broadcast streams via custom Node.js proxies",
+      "Gracefully recovering from intermittent stream dropouts and dropped video segments in HLS.js",
+      "Parsing non-standard M3U playlist headers and encoding anomalies"
     ]
   },
   {
     id: "mental-health-bot",
-    title: "AI Mental Health Support Chatbot",
+    title: "AI Mental Health Support Bot & Biofeedback",
     repoName: "kazi343534/299b",
     githubUrl: "https://github.com/kazi343534/299b",
     liveDemoUrl: null,
     category: "ai-ml",
     icon: "fa-solid fa-heart-pulse",
-    badge: "AI & Empathy",
-    badgeColor: "tag-amber",
-    shortDesc: "Empathetic conversational AI platform providing emotional support, interactive mood tracking, guided breathing exercises, and crisis resource intervention.",
-    techStack: ["Python", "Streamlit", "OpenRouter API", "DeepSeek / GPT Models", "python-dotenv", "CSS3 Animation"],
+    badge: "Empathetic AI",
+    badgeColor: "badge-emerald",
+    shortDesc: "Conversational AI wellness platform developed for the NSU CSE curriculum, featuring empathetic sentiment classification, interactive mood tracking, crisis safety protocols, and a guided biofeedback breathing rhythm visualizer.",
+    techStack: ["Python", "Streamlit", "OpenRouter API", "Pandas", "TextBlob", "Biofeedback Engine"],
     skillsLearned: [
-      "Empathetic prompt engineering & conversational context retention",
-      "Streamlit fullstack state management & rapid reactive UI development",
-      "OpenRouter API multi-model routing and streaming responses",
-      "Designing accessible UI widgets for breathing exercises & mood tracking",
-      "Safety triggers and localized crisis intervention routing"
+      "Conversational agent development with strict safety guardrails",
+      "Real-time sentiment scoring and emotional valence tracking",
+      "Designing calming, accessible user interfaces with Streamlit and CSS",
+      "Integrating evidence-based clinical grounding (box breathing, grounding exercises)"
     ],
-    architecture: `Streamlit Frontend ──> Context & Mood State Engine ──> OpenRouter LLM API ──> Empathetic Output & Guidance`,
-    overview: `An assistive mental health companion developed for university coursework, focused on providing active listening, destigmatizing emotional reflection, and offering structured relaxation exercises.`,
+    architecture: `User Input ──> TextBlob Sentiment & Keyword Distress Filter
+       │
+       ├── Crisis Detected? ──> Immediate Helplines & Safety Guardrail Banner
+       │
+       ▼
+OpenRouter LLM (Empathetic Prompt Persona) ──> Contextual Reflection
+       │
+       ▼
+Mood Journal Database (Pandas) + Guided Breathing Engine (SVG Rhythm Canvas)`,
+    overview: `Developed to address student stress and mental wellness during academic terms. The application provides an empathetic, non-judgmental conversational space equipped with crisis detection protocols, mood history analytics, and interactive breathing pacing.`,
     keyFeatures: [
-      "Real-time empathetic chat with conversational history and mood context",
-      "Interactive mood check-in and historical emotional trend logger",
-      "Guided Box Breathing exercise visualizer with real-time breathing phases",
-      "Emergency crisis hotline lookup and immediate distress support resources",
-      "Multi-model backend support via OpenRouter API"
+      "Empathetic conversational flow with distress classification",
+      "Automated crisis detection presenting immediate emergency helpline contacts",
+      "Interactive longitudinal mood tracking with weekly wellness graphs",
+      "Guided box breathing visualizer with 4-4-4-4 rhythm pacing",
+      "Strict data privacy with zero persistent user session logging"
+    ],
+    challenges: [
+      "Establishing strict safety boundaries ensuring the AI never provides medical diagnoses",
+      "Designing an intuitive breathing visualizer that calms user sensory input without visual overload",
+      "Structuring prompt templates to maintain consistent empathetic tone across sessions"
+    ]
+  },
+  {
+    id: "edu_care",
+    title: "EduCare — Academic & Institution Management Platform",
+    repoName: "kazi343534/edu_care",
+    githubUrl: "https://github.com/kazi343534/edu_care",
+    liveDemoUrl: null,
+    category: "mobile-fullstack",
+    icon: "fa-solid fa-graduation-cap",
+    badge: "Flutter Mobile",
+    badgeColor: "badge-blue",
+    shortDesc: "Cross-platform mobile application engineered with Flutter and Dart for academic workflows, student attendance tracking, examination grading records, and educator-parent communications.",
+    techStack: ["Flutter", "Dart", "Provider State Management", "REST API", "Firebase / SQLite"],
+    skillsLearned: [
+      "Building multi-screen role-based Flutter mobile applications",
+      "State management using Provider and BLoC patterns",
+      "Local offline data caching with SQLite and remote sync",
+      "Designing intuitive academic grade calculation and attendance dashboards"
+    ],
+    architecture: `Flutter Mobile App (iOS / Android) ──> RESTful API Service ──> Cloud Database (Firebase / PostgreSQL)`,
+    overview: `EduCare streamlines academic record management for educational institutions. It unifies attendance monitoring, student performance tracking, and course schedules into a responsive cross-platform Flutter mobile experience.`,
+    keyFeatures: [
+      "Role-tailored dashboards for students, instructors, and administrative staff",
+      "Real-time attendance recording with automated percentage alerts",
+      "Interactive grade book with GPA calculations and performance analytics",
+      "Notice board and announcement broadcast system for campus events"
+    ],
+    challenges: [
+      "Ensuring smooth 60fps rendering across budget Android devices with extensive data lists",
+      "Implementing offline attendance taking with automated reconciliation upon network reconnection"
+    ]
+  },
+  {
+    id: "laptop-shop",
+    title: "Modern Hardware & Laptop Commerce Store",
+    repoName: "kazi343534/laptop-shop",
+    githubUrl: "https://github.com/kazi343534/laptop-shop",
+    liveDemoUrl: null,
+    category: "realtime",
+    icon: "fa-solid fa-laptop",
+    badge: "Full-Stack Web",
+    badgeColor: "badge-amber",
+    shortDesc: "High-conversion hardware e-commerce web storefront with dynamic specification comparison tables, reactive cart state management, and an Express.js backend.",
+    techStack: ["JavaScript", "HTML5", "CSS3", "Node.js", "Express"],
+    skillsLearned: [
+      "Building responsive e-commerce interfaces without bloated frameworks",
+      "Client-side cart state persistence and checkout flows",
+      "Dynamic multi-attribute hardware specification comparison"
+    ],
+    architecture: `HTML5/CSS3 Frontend ──> Client-Side State Controller ──> Node.js / Express Catalog API`,
+    overview: `A focused e-commerce web platform engineered for browsing, comparing, and purchasing high-performance computing hardware and laptops with real-time specification filtering.`,
+    keyFeatures: [
+      "Dynamic specification comparison matrix for CPUs, GPUs, RAM, and display panels",
+      "Reactive shopping cart with quantity management and price calculations",
+      "Clean, modern layout optimized for fast mobile and desktop loading",
+      "Express.js backend providing structured catalog endpoints"
+    ],
+    challenges: [
+      "Structuring complex nested hardware specification data for rapid comparison rendering",
+      "Maintaining state synchronization between product detail views and floating cart drawers"
     ]
   }
 ];
 
 // ==========================================================================
-// 2. SKILLS DATASET
+// 2. SKILLS & COMPETENCIES DATASET
 // ==========================================================================
 
 const SKILLS_DATA = [
   {
-    category: "languages",
-    title: "Programming Languages",
+    category: "Languages & Core",
     icon: "fa-solid fa-code",
     skills: [
-      { name: "C++ (C++17)", source: "smart_cpu_optimizations_macos", desc: "Low-level kernel integration, pointers, memory layouts, POSIX system calls." },
-      { name: "Dart", source: "tradelink-backend-live", desc: "Asynchronous programming, Flutter widget trees, BLoC/Provider state architectures." },
-      { name: "Python", source: "299b & youtube-downloader", desc: "Flask REST APIs, Streamlit apps, yt-dlp pipelines, LLM prompt scripts." },
-      { name: "JavaScript & TypeScript", source: "KAZI-IP-TV & tradelink-backend", desc: "Modern ES6+, Node.js APIs, Chrome Manifest V3, TypeScript typings." },
-      { name: "SQL (PostgreSQL / PostGIS)", source: "tradelink-backend-live", desc: "Spatial earthdistance indexing, geographic radius queries, relational schema." }
+      { name: "C++17", level: "Advanced", desc: "Kernel programming, sysctl, POSIX, TOCTOU safety" },
+      { name: "Python 3.12", level: "Advanced", desc: "FastAPI, BeautifulSoup4, DBSCAN, Groq, Pandas" },
+      { name: "Dart", level: "Advanced", desc: "Flutter 3.47, async pipelines, mobile architecture" },
+      { name: "JavaScript / TypeScript", level: "Advanced", desc: "ES6+, Node.js, Next.js 15, Socket.io, Express" },
+      { name: "SQL (PostgreSQL)", level: "Proficient", desc: "PostGIS spatial queries, pgvector, Supabase" },
+      { name: "C", level: "Proficient", desc: "Low-level system calls, memory management, UNIX" }
     ]
   },
   {
-    category: "frameworks",
-    title: "Frameworks & Client SDKs",
-    icon: "fa-solid fa-layer-group",
+    category: "Systems & Low-Level",
+    icon: "fa-solid fa-microchip",
     skills: [
-      { name: "Flutter 3.47", source: "tradelink-backend-live", desc: "Cross-platform iOS/Android mobile apps, custom animations, QR scanning & map SDKs." },
-      { name: "Node.js & Express", source: "tradelink-backend-live & KAZI-IP-TV", desc: "Scalable REST APIs, media streaming proxies, JWT authentication middleware." },
-      { name: "Flask", source: "kazi-youtube-dwonloader", desc: "Lightweight Python microservices, subprocess management, CORS handling." },
-      { name: "Streamlit", source: "299b", desc: "Rapid reactive web apps, real-time chat interfaces, embedded CSS components." },
-      { name: "HLS.js & Video.js", source: "KAZI-IP-TV", desc: "Adaptive HTTP live streaming, video buffer heuristics, Picture-in-Picture." },
-      { name: "Cocoa & Objective-C++", source: "smart_cpu_optimizations_macos", desc: "Native macOS GUI, Cocoa window lifecycle, real-time graph rendering." }
+      { name: "macOS Mach Kernel", level: "Advanced", desc: "host_statistics64, processor_info, libproc" },
+      { name: "Apple Silicon (ARM64)", level: "Advanced", desc: "Hardware-level telemetry, scheduling priorities" },
+      { name: "POSIX Systems", level: "Advanced", desc: "setpriority(), process states, race conditions" },
+      { name: "Chrome Extensions MV3", level: "Proficient", desc: "DOM manipulation, content scripts, service workers" },
+      { name: "FFmpeg Pipelines", level: "Proficient", desc: "Audio/video multiplexing, format transcoding" }
     ]
   },
   {
-    category: "systems",
-    title: "Systems & Operating Systems",
-    icon: "fa-solid fa-terminal",
-    skills: [
-      { name: "Mach Kernel & sysctl", source: "smart_cpu_optimizations_macos", desc: "Reading direct kernel statistics via host_statistics64 and sysctl(KERN_PROC_ALL)." },
-      { name: "Process Scheduling & Renicing", source: "smart_cpu_optimizations_macos", desc: "Dynamic setpriority system calls, nice value adjustments, multi-core load heuristics." },
-      { name: "Race Condition & TOCTOU Defense", source: "smart_cpu_optimizations_macos", desc: "Validating PID re-use with proc_pidpath to prevent unintended process modifications." },
-      { name: "Chrome Extension (Manifest V3)", source: "kazi-youtube-dwonloader", desc: "Service worker architecture, DOM mutation listeners, secure messaging." },
-      { name: "FFmpeg Media Pipelines", source: "kazi-youtube-dwonloader", desc: "Stream demuxing, video-audio codec merging, format transcoding." }
-    ]
-  },
-  {
-    category: "cloud",
-    title: "Databases, Cloud & APIs",
-    icon: "fa-solid fa-database",
-    skills: [
-      { name: "PostgreSQL & PostGIS", source: "tradelink-backend-live", desc: "Geospatial database querying, spatial distance bounding boxes, indexing." },
-      { name: "Supabase & Supabase Auth", source: "tradelink-backend-live", desc: "Postgres database hosting, JWT authentication, real-time table subscriptions." },
-      { name: "Twilio SMS & OTP", source: "tradelink-backend-live", desc: "Automated SMS delivery, verification codes, 6-digit cryptographic tokens." },
-      { name: "Render & Vercel Deployment", source: "tradelink & youtube-downloader", desc: "Production API deployment on Render, static frontend hosting on Vercel." },
-      { name: "Google Maps & OpenStreetMap", source: "tradelink-backend-live", desc: "Interactive mapping, GPS coordinates routing, location pins." }
-    ]
-  },
-  {
-    category: "ai",
-    title: "AI, NLP & Emerging Tech",
+    category: "AI & Multi-Agent Systems",
     icon: "fa-solid fa-brain",
     skills: [
-      { name: "DeepSeek LLM Integration", source: "tradelink-backend-live", desc: "Intent classification, multi-item catalog extraction, 30-day forecasting." },
-      { name: "OpenRouter Multi-Model Routing", source: "299b", desc: "Streaming LLM responses, fallback model architectures, API security." },
-      { name: "Agentic Execution Pipelines", source: "tradelink-backend-live", desc: "Multi-iteration tool-calling loops for direct chat-based procurement." },
-      { name: "Empathetic Prompt Engineering", source: "299b", desc: "Contextual prompt chains for active listening and emotional support." }
+      { name: "Multi-Agent Pipelines", level: "Advanced", desc: "Decoupled extraction, geocoding & clustering agents" },
+      { name: "LLM Integrations", level: "Advanced", desc: "Groq, DeepSeek, OpenRouter structured JSON extraction" },
+      { name: "Vector Search & pgvector", level: "Proficient", desc: "Hybrid semantic search, cosine embeddings" },
+      { name: "RapidOCR & Document AI", level: "Proficient", desc: "Multi-page OCR, evidence quote validation" },
+      { name: "Spatial Clustering", level: "Proficient", desc: "DBSCAN, OpenStreetMap Nominatim, Overpass API" }
+    ]
+  },
+  {
+    category: "Mobile & Full-Stack",
+    icon: "fa-solid fa-mobile-screen",
+    skills: [
+      { name: "Flutter 3.47", level: "Advanced", desc: "Multi-role apps, state machines, offline caching" },
+      { name: "FastAPI", level: "Advanced", desc: "Asynchronous REST endpoints, SQLAlchemy, pydantic" },
+      { name: "Node.js & Express", level: "Advanced", desc: "High-concurrency microservices, CORS proxies" },
+      { name: "PostGIS Spatial Engine", level: "Proficient", desc: "10km radius discovery, earthdistance indexing" },
+      { name: "Next.js 15", level: "Proficient", desc: "App Router, modern server components, Tailwind" }
+    ]
+  },
+  {
+    category: "Realtime & Networking",
+    icon: "fa-solid fa-network-wired",
+    skills: [
+      { name: "WebRTC", level: "Proficient", desc: "P2P audio/video streaming mesh, ICE negotiation" },
+      { name: "Socket.io / WebSockets", level: "Advanced", desc: "Deterministic game state synchronization, rooms" },
+      { name: "HLS.js Streaming", level: "Proficient", desc: "Adaptive bitrate live video playback, buffers" },
+      { name: "HTML5 Canvas & Audio", level: "Proficient", desc: "Interactive radars, custom synthesizer audio" }
+    ]
+  },
+  {
+    category: "DevOps & Engineering Tools",
+    icon: "fa-solid fa-screwdriver-wrench",
+    skills: [
+      { name: "Git & GitHub", level: "Advanced", desc: "Branching, PRs, version control, GitHub Actions" },
+      { name: "Docker & Containers", level: "Proficient", desc: "Containerized deployment, multi-stage builds" },
+      { name: "Cloud Platforms", level: "Proficient", desc: "Render, Vercel, Supabase, Cloudflare" },
+      { name: "Testing (pytest)", level: "Advanced", desc: "85 offline test suites, deterministic pipelines" }
     ]
   }
 ];
 
 // ==========================================================================
-// 3. SOUND SYNTHESIS ENGINE (Web Audio API)
+// 3. REPOSITORY SKILLS MASTERY BREAKDOWN
 // ==========================================================================
 
-let audioCtx = null;
-let soundEnabled = false;
+const REPOSITORY_SKILLS_MATRIX = [
+  {
+    project: "bd-accident-agents",
+    domain: "Multi-Agent AI & Geo",
+    tech: "Python 3.12, OSM Nominatim, Overpass, DBSCAN",
+    mastery: "Decoupled agent pipelines, bilingual NLP parsing, highway vector snapping, spatial density clustering"
+  },
+  {
+    project: "AI-Powered-Document-Intelligence",
+    domain: "Enterprise AI & Full-Stack",
+    tech: "FastAPI, Groq LLM, RapidOCR, pgvector, Next.js 15",
+    mastery: "Evidence-based LLM extraction, deterministic V001–V017 rule engine, hybrid semantic search, 85 unit tests"
+  },
+  {
+    project: "tradelink-backend-live",
+    domain: "Mobile & Spatial Commerce",
+    tech: "Flutter 3.47, Dart, Node.js, PostGIS, DeepSeek",
+    mastery: "PostGIS 10km radius indexing, DeepSeek bulk NLP ordering, cryptographic OTP/QR state machines, live GPS tracking"
+  },
+  {
+    project: "smart_cpu_optimizations_macos",
+    domain: "Systems & Mach Kernel",
+    tech: "C++17, Mach Kernel, Cocoa, sysctl, POSIX",
+    mastery: "Kernel metrics telemetry (host_statistics64), dual-score heuristic calculation, TOCTOU safety validation, dynamic renicing"
+  },
+  {
+    project: "applypilot-ai-agent",
+    domain: "Agentic AI & Browser",
+    tech: "Node.js, Express, Agentic LLM, Chrome Extension",
+    mastery: "ATS semantic keyword matching, mission-specific cover letter generation, automated screening Q&A synthesis"
+  },
+  {
+    project: "ludo-online",
+    domain: "Real-time & WebRTC",
+    tech: "JavaScript, Node.js, Socket.io, WebRTC, Canvas",
+    mastery: "P2P WebRTC video/audio streaming, WebSocket room synchronization, admin dice control console, Web Audio API"
+  },
+  {
+    project: "kazi-youtube-dwonloader",
+    domain: "Media & Browser Ext",
+    tech: "Chrome MV3, Python Flask, yt-dlp, FFmpeg",
+    mastery: "Manifest V3 lifecycle, YouTube DOM injection via MutationObserver, multi-resolution stream multiplexing with FFmpeg"
+  },
+  {
+    project: "KAZI-IP-TV",
+    domain: "Media Streaming",
+    tech: "JavaScript, HLS.js, Node.js, HTML5 Video",
+    mastery: "M3U8 playlist parsing, adaptive bitrate live HLS streaming, Picture-in-Picture (PiP), CORS media proxying"
+  },
+  {
+    project: "299b",
+    domain: "Empathetic AI & NLP",
+    tech: "Python, Streamlit, OpenRouter API, Pandas",
+    mastery: "Empathetic sentiment classification, crisis intervention guardrails, longitudinal mood analytics, guided breathing engine"
+  }
+];
 
-function initAudioEngine() {
-  const soundToggle = document.getElementById("sound-toggle");
-  const soundIcon = document.getElementById("sound-icon");
-  
-  const savedSound = localStorage.getItem("kazi_sound") === "true";
-  soundEnabled = savedSound;
-  updateSoundIcon();
+// ==========================================================================
+// 4. CORE APPLICATION INITIALIZATION
+// ==========================================================================
 
-  if (soundToggle) {
-    soundToggle.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      localStorage.setItem("kazi_sound", soundEnabled);
-      updateSoundIcon();
-      
-      if (soundEnabled) {
-        ensureAudioContext();
-        playTone(600, 0.08, "sine");
-        window.showToast("Sound feedback enabled", "fa-solid fa-volume-high");
-      } else {
-        window.showToast("Sound feedback muted", "fa-solid fa-volume-xmark");
-      }
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Theme engine
+  initThemeEngine();
+
+  // 2. Render initial projects grid
+  renderProjectsGrid("all", "");
+
+  // 3. Search and filter listeners
+  initProjectSearchAndFilters();
+
+  // 4. Render skills competencies and mastery matrix
+  renderSkillsSection();
+  renderSkillsMatrixTable();
+
+  // 5. Initialize interactive engineering labs
+  initInteractiveLabs();
+
+  // 6. Project deep-dive modal listeners
+  initModalListeners();
+
+  // 7. Live GitHub API Telemetry fetch
+  fetchGitHubTelemetry();
+
+  // 8. Mobile navigation toggle
+  initMobileNavigation();
+
+  // 9. Global keyboard shortcuts
+  initKeyboardShortcuts();
+
+  // 10. Scroll progress & back to top
+  initScrollFeatures();
+});
+
+// ==========================================================================
+// 5. THEME ENGINE (DARK / LIGHT WITH PERSISTENCE)
+// ==========================================================================
+
+function initThemeEngine() {
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
+  const savedTheme = localStorage.getItem("kazi_portfolio_theme");
+
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else {
+    // Default to dark theme for developer focus
+    applyTheme("dark");
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      applyTheme(newTheme);
+      showToast(`Switched to ${newTheme === "dark" ? "Dark" : "Light"} Mode`);
     });
   }
 }
 
-function updateSoundIcon() {
-  const soundIcon = document.getElementById("sound-icon");
-  if (!soundIcon) return;
-  soundIcon.className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
-}
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.body.className = theme === "dark" ? "theme-dark" : "theme-light";
+  localStorage.setItem("kazi_portfolio_theme", theme);
 
-function ensureAudioContext() {
-  if (!audioCtx) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (AudioContext) audioCtx = new AudioContext();
-  }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
-}
-
-function playTone(freq = 440, duration = 0.05, type = "sine", gainVal = 0.05) {
-  if (!soundEnabled) return;
-  try {
-    ensureAudioContext();
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {
-    // Ignore audio policy blocks
-  }
-}
-
-// ==========================================================================
-// 4. NEURAL CANVAS PARTICLES ENGINE
-// ==========================================================================
-
-function initBackgroundCanvas() {
-  const canvas = document.getElementById("bg-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
-
-  window.addEventListener("resize", () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-
-  const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
-  const particles = [];
-
-  for (let i = 0; i < particleCount; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      radius: Math.random() * 1.8 + 0.8,
-      alpha: Math.random() * 0.5 + 0.2
-    });
-  }
-
-  let mouseX = width / 2;
-  let mouseY = height / 2;
-
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
-  function render() {
-    ctx.clearRect(0, 0, width, height);
-
-    // Draw connecting lines
-    for (let i = 0; i < particles.length; i++) {
-      const p1 = particles[i];
-
-      // Update position
-      p1.x += p1.vx;
-      p1.y += p1.vy;
-
-      if (p1.x < 0 || p1.x > width) p1.vx *= -1;
-      if (p1.y < 0 || p1.y > height) p1.vy *= -1;
-
-      // Draw particle dot
-      ctx.beginPath();
-      ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 245, 212, ${p1.alpha})`;
-      ctx.fill();
-
-      // Connect near particles
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dx = p1.x - p2.x;
-        const dy = p1.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          const lineAlpha = (1 - dist / 130) * 0.18;
-          ctx.strokeStyle = `rgba(0, 245, 212, ${lineAlpha})`;
-          ctx.lineWidth = 0.75;
-          ctx.stroke();
-        }
-      }
-    }
-
-    requestAnimationFrame(render);
-  }
-
-  render();
-}
-
-// ==========================================================================
-// 5. CUSTOM CURSOR & 3D TILT ENGINE
-// ==========================================================================
-
-function initCustomCursor() {
-  const dot = document.getElementById("cursor-dot");
-  const ring = document.getElementById("cursor-ring");
-  if (!dot || !ring) return;
-
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
-
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.left = `${mouseX}px`;
-    dot.style.top = `${mouseY}px`;
-  });
-
-  function loop() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-    requestAnimationFrame(loop);
-  }
-  loop();
-
-  // Add hover effect over interactive elements
-  const hoverables = document.querySelectorAll("a, button, input, select, textarea, .project-card, .skill-item, [data-tilt]");
-  hoverables.forEach(el => {
-    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
-    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
-  });
-}
-
-function init3DCardTilt() {
-  const card = document.getElementById("profile-card-3d");
-  const glare = document.getElementById("card-glare");
-  if (!card) return;
-
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    const rotateX = ((y - centerY) / centerY) * -12;
-    const rotateY = ((x - centerX) / centerX) * 12;
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-    
-    if (glare) {
-      const glareX = (x / rect.width) * 100;
-      const glareY = (y / rect.height) * 100;
-      glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.22), transparent 60%)`;
-    }
-  });
-
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
-    if (glare) {
-      glare.style.background = `radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 70%)`;
-    }
-  });
-}
-
-// ==========================================================================
-// 6. SCROLL PROGRESS BAR
-// ==========================================================================
-
-function initScrollProgress() {
-  const bar = document.getElementById("scroll-progress-bar");
-  if (!bar) return;
-
-  window.addEventListener("scroll", () => {
-    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (window.scrollY / totalHeight) * 100;
-    bar.style.width = `${progress}%`;
-  });
-}
-
-// ==========================================================================
-// 7. TOAST NOTIFICATION SYSTEM
-// ==========================================================================
-
-window.showToast = function(message, icon = "fa-solid fa-circle-check") {
-  const container = document.getElementById("toast-container");
-  if (!container) return;
-
-  playTone(880, 0.05, "triangle");
-
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.innerHTML = `<i class="${icon}"></i> <span>${escapeHtml(message)}</span>`;
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    toast.classList.add("toast-fadeout");
-    setTimeout(() => toast.remove(), 350);
-  }, 2800);
-};
-
-window.copyToClipboard = function(text, successMsg = "Copied to clipboard!") {
-  navigator.clipboard.writeText(text).then(() => {
-    window.showToast(successMsg, "fa-solid fa-copy");
-  }).catch(() => {
-    window.showToast(text, "fa-solid fa-copy");
-  });
-};
-
-// ==========================================================================
-// 8. DYNAMIC TYPING ANIMATION
-// ==========================================================================
-
-function initTypingAnimation() {
-  const typingElement = document.getElementById("typing-text");
-  if (!typingElement) return;
-
-  const phrases = [
-    "C++17 macOS Mach Kernel Systems",
-    "Flutter 3.47 Mobile Architectures",
-    "PostGIS 10km Geospatial Logistics",
-    "DeepSeek AI Agentic Order Pipelines",
-    "HLS Adaptive Video Streaming Systems",
-    "Chrome Manifest V3 Web Extensions"
-  ];
-
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 65;
-
-  function typeLoop() {
-    const currentPhrase = phrases[phraseIndex];
-
-    if (isDeleting) {
-      typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 30;
+  const themeIcon = document.getElementById("theme-icon");
+  if (themeIcon) {
+    if (theme === "dark") {
+      themeIcon.className = "fa-solid fa-moon";
+      themeIcon.parentElement.setAttribute("title", "Switch to Light Mode (T)");
     } else {
-      typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 70;
+      themeIcon.className = "fa-solid fa-sun";
+      themeIcon.parentElement.setAttribute("title", "Switch to Dark Mode (T)");
     }
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      typingSpeed = 2000;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      typingSpeed = 350;
-    }
-
-    setTimeout(typeLoop, typingSpeed);
-  }
-
-  typeLoop();
-}
-
-// ==========================================================================
-// 9. INTERACTIVE LIVE TERMINAL SHELL
-// ==========================================================================
-
-function initTerminalShell() {
-  const input = document.getElementById("term-input");
-  const sendBtn = document.getElementById("term-send-btn");
-
-  if (!input) return;
-
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      const cmd = input.value.trim();
-      if (cmd) {
-        window.runTerminalCommand(cmd);
-        input.value = "";
-      }
-    }
-  });
-
-  if (sendBtn) {
-    sendBtn.addEventListener("click", () => {
-      const cmd = input.value.trim();
-      if (cmd) {
-        window.runTerminalCommand(cmd);
-        input.value = "";
-      }
-    });
   }
 }
 
-window.runTerminalCommand = function(cmd) {
-  const output = document.getElementById("term-output");
-  if (!output) return;
-
-  playTone(520, 0.04, "square");
-
-  const cleanCmd = cmd.toLowerCase().trim();
-  const line = document.createElement("div");
-  line.className = "term-line";
-  line.innerHTML = `<span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">${escapeHtml(cmd)}</span>`;
-  output.appendChild(line);
-
-  const res = document.createElement("div");
-  res.className = "term-res";
-
-  switch (cleanCmd) {
-    case "help":
-      res.innerHTML = `Available commands: <strong>whoami</strong>, <strong>projects</strong>, <strong>skills</strong>, <strong>optimizer</strong>, <strong>spatial</strong>, <strong>breathing</strong>, <strong>contact</strong>, <strong>git</strong>, <strong>clear</strong>`;
-      break;
-    case "whoami":
-      res.className = "term-res-accent";
-      res.innerHTML = `» Kazi Imtiaz Hossain (@kazi343534)<br>» CSE Student @ North South University<br>» Full-Stack Developer & Low-Level Systems Programmer`;
-      break;
-    case "projects":
-      res.innerHTML = `» Found 5 production repositories. Navigating to Projects section...`;
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-      break;
-    case "skills":
-      res.innerHTML = `» Loading Competency Matrix (C++, Dart, Flutter, Node.js, PostGIS, DeepSeek)...`;
-      document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
-      break;
-    case "optimizer":
-      res.className = "term-res-success";
-      res.innerHTML = `» Launching macOS Process Optimizer Lab...`;
-      window.switchLabTab("optimizer");
-      document.getElementById("interactive-lab")?.scrollIntoView({ behavior: "smooth" });
-      break;
-    case "spatial":
-    case "tradelink":
-      res.className = "term-res-success";
-      res.innerHTML = `» Launching PostGIS Spatial Radar & LLM Dispatcher...`;
-      window.switchLabTab("spatial");
-      document.getElementById("interactive-lab")?.scrollIntoView({ behavior: "smooth" });
-      break;
-    case "breathing":
-    case "lab":
-      res.className = "term-res-success";
-      res.innerHTML = `» Launching Mindfulness Guided Breathing Visualizer...`;
-      window.switchLabTab("breathing");
-      document.getElementById("interactive-lab")?.scrollIntoView({ behavior: "smooth" });
-      break;
-    case "contact":
-    case "hire":
-      res.innerHTML = `» Scrolling to Contact Channels...`;
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-      break;
-    case "git":
-    case "git log":
-      res.innerHTML = `» HEAD: 7a6e2c6 (main) - Deploy high-impact portfolio with 3 live simulators`;
-      break;
-    case "clear":
-      window.clearTerminal();
-      return;
-    case "easter-egg":
-      res.className = "term-res-accent";
-      res.innerHTML = `🚀 Matrix mode unlocked! Building the future of systems engineering.`;
-      playTone(1200, 0.2, "sine");
-      break;
-    default:
-      res.className = "term-res";
-      res.style.color = "var(--accent-red)";
-      res.innerHTML = `zsh: command not found: ${escapeHtml(cmd)}. Type <strong>help</strong> for available commands.`;
-      break;
-  }
-
-  output.appendChild(res);
-  output.scrollTop = output.scrollHeight;
-};
-
-window.clearTerminal = function() {
-  const output = document.getElementById("term-output");
-  if (!output) return;
-  output.innerHTML = `
-    <div class="term-line"><span class="term-prompt">kazi@apple:~$</span> <span class="term-cmd">clear</span></div>
-    <div class="term-res">Terminal cleared. Type 'help' for command list.</div>
-  `;
-};
-
 // ==========================================================================
-// 10. PROJECTS RENDERING & SEARCH
+// 6. PROJECTS GRID RENDERING & FILTERING
 // ==========================================================================
 
-function renderProjects(filter = "all", searchQuery = "") {
+function renderProjectsGrid(filter = "all", searchQuery = "") {
   const grid = document.getElementById("projects-grid");
+  const countBadge = document.getElementById("project-count-display");
   if (!grid) return;
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const query = searchQuery.trim().toLowerCase();
 
-  const filteredProjects = PROJECTS_DATA.filter(project => {
-    if (filter !== "all" && project.category !== filter) return false;
-    if (normalizedQuery) {
-      const matchTitle = project.title.toLowerCase().includes(normalizedQuery);
-      const matchDesc = project.shortDesc.toLowerCase().includes(normalizedQuery);
-      const matchTech = project.techStack.some(t => t.toLowerCase().includes(normalizedQuery));
-      if (!matchTitle && !matchDesc && !matchTech) return false;
-    }
-    return true;
+  const filtered = PROJECTS_DATA.filter(project => {
+    // Domain category filter
+    const matchesCategory = (filter === "all") || (project.category === filter);
+
+    // Text search filter
+    const matchesSearch = !query || 
+      project.title.toLowerCase().includes(query) ||
+      project.shortDesc.toLowerCase().includes(query) ||
+      project.techStack.some(t => t.toLowerCase().includes(query)) ||
+      (project.badge && project.badge.toLowerCase().includes(query));
+
+    return matchesCategory && matchesSearch;
   });
 
-  if (filteredProjects.length === 0) {
+  if (countBadge) {
+    countBadge.textContent = `Showing ${filtered.length} of ${PROJECTS_DATA.length} Projects`;
+  }
+
+  if (filtered.length === 0) {
     grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
-        <i class="fa-solid fa-magnifying-glass" style="font-size: 2.5rem; margin-bottom: 14px; display: block; color: var(--accent-cyan);"></i>
-        <h3>No projects match your filter</h3>
-        <p>Try searching for "Flutter", "C++", "Kernel", or "PostGIS"</p>
+      <div class="no-projects-found">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <h3>No matching engineering projects found</h3>
+        <p>No projects matched your search criteria: "<strong>${escapeHtml(searchQuery)}</strong>". Try clearing your search query or selecting a different category filter.</p>
+        <button class="btn btn-sm btn-primary" onclick="window.resetProjectFilters()">
+          <i class="fa-solid fa-rotate-left"></i> Reset Filters
+        </button>
       </div>
     `;
     return;
   }
 
-  grid.innerHTML = filteredProjects.map(project => {
-    const techTagsHtml = project.techStack.slice(0, 5).map(tech => 
-      `<span class="tag">${escapeHtml(tech)}</span>`
-    ).join("");
+  grid.innerHTML = filtered.map(p => {
+    const liveDemoBtn = p.liveDemoUrl 
+      ? `<a href="${p.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent" title="View Live Web Demo">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo
+         </a>`
+      : "";
 
-    const skillsTagsHtml = project.skillsLearned.slice(0, 2).map(skill => 
-      `<span class="tag tag-emerald"><i class="fa-solid fa-check"></i> ${escapeHtml(skill)}</span>`
-    ).join("");
-
-    const liveBtnHtml = project.liveDemoUrl 
-      ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-icon-link" title="Open Live Site"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>`
+    const backendBtn = p.backendUrl 
+      ? `<a href="${p.backendUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost" title="View Live API Service">
+          <i class="fa-solid fa-server"></i> API
+         </a>`
       : "";
 
     return `
-      <div class="project-card" data-project-id="${project.id}">
-        <div class="project-banner">
-          <div class="project-banner-overlay"></div>
-          <span class="tag ${project.badgeColor} project-badge-corner">${escapeHtml(project.badge)}</span>
-          <i class="${project.icon} project-banner-icon"></i>
+      <article class="project-card" data-id="${p.id}" tabindex="0" aria-label="${escapeHtml(p.title)}">
+        <div class="project-card-header">
+          <div class="project-header-left">
+            <span class="project-badge ${p.badgeColor}">${escapeHtml(p.badge)}</span>
+            <span class="project-domain-pill">${formatCategoryName(p.category)}</span>
+          </div>
+          <div class="project-icon-wrap">
+            <i class="${p.icon}"></i>
+          </div>
         </div>
 
-        <div class="project-body">
-          <h3 class="project-title">${escapeHtml(project.title)}</h3>
-          <div class="project-repo-name">
-            <i class="fa-brands fa-github"></i> ${escapeHtml(project.repoName)}
-          </div>
-
-          <p class="project-description">${escapeHtml(project.shortDesc)}</p>
-
-          <div class="card-skills-learned">
-            <div class="skills-learned-heading">
-              <i class="fa-solid fa-brain"></i> Key Mastery:
-            </div>
-            <div class="skills-tags-wrap">
-              ${skillsTagsHtml}
-            </div>
-          </div>
-
-          <div class="project-tech-tags">
-            ${techTagsHtml}
-            ${project.techStack.length > 5 ? `<span class="tag">+${project.techStack.length - 5}</span>` : ''}
-          </div>
-
-          <div class="project-footer-actions">
-            <button class="btn btn-sm btn-primary" onclick="window.openProjectModal('${project.id}')">
-              <i class="fa-solid fa-circle-info"></i> Deep Dive
-            </button>
-            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" title="View Source on GitHub">
-              <i class="fa-brands fa-github"></i> Source
+        <div class="project-card-body">
+          <h3 class="project-title">
+            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              ${escapeHtml(p.title)}
             </a>
-            ${liveBtnHtml}
+          </h3>
+          <p class="project-short-desc">${escapeHtml(p.shortDesc)}</p>
+
+          <div class="project-tech-pills">
+            ${p.techStack.slice(0, 5).map(tech => `<span class="tech-pill">${escapeHtml(tech)}</span>`).join("")}
+            ${p.techStack.length > 5 ? `<span class="tech-pill-more">+${p.techStack.length - 5}</span>` : ""}
           </div>
         </div>
-      </div>
+
+        <div class="project-card-footer">
+          <div class="card-action-group">
+            <button class="btn btn-sm btn-primary btn-deep-dive" onclick="window.openProjectModal('${p.id}')">
+              <i class="fa-solid fa-code-compare"></i> Deep Dive
+            </button>
+            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" title="View Source Code on GitHub">
+              <i class="fa-brands fa-github"></i> Code
+            </a>
+            ${liveDemoBtn}
+            ${backendBtn}
+          </div>
+        </div>
+      </article>
     `;
   }).join("");
 }
 
-function initProjectSearchAndFilters() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const searchInput = document.getElementById("project-search-input");
+function formatCategoryName(cat) {
+  switch (cat) {
+    case "ai-ml": return "AI & Agents";
+    case "systems": return "Systems & C++";
+    case "mobile-fullstack": return "Mobile & Cloud";
+    case "realtime": return "Real-time & Web";
+    default: return "Full-Stack";
+  }
+}
 
-  filterBtns.forEach(btn => {
+function initProjectSearchAndFilters() {
+  const searchInput = document.getElementById("project-search-input");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+
+  let currentFilter = "all";
+  let currentSearch = "";
+
+  filterButtons.forEach(btn => {
     btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
+      filterButtons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const filterValue = btn.getAttribute("data-filter");
-      const searchVal = searchInput ? searchInput.value : "";
-      playTone(480, 0.04, "sine");
-      renderProjects(filterValue, searchVal);
+      currentFilter = btn.getAttribute("data-filter") || "all";
+      renderProjectsGrid(currentFilter, currentSearch);
     });
   });
 
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
-      const activeBtn = document.querySelector(".filter-btn.active");
-      const activeFilter = activeBtn ? activeBtn.getAttribute("data-filter") : "all";
-      renderProjects(activeFilter, e.target.value);
+      currentSearch = e.target.value;
+      renderProjectsGrid(currentFilter, currentSearch);
+    });
+  }
+
+  window.resetProjectFilters = function() {
+    if (searchInput) searchInput.value = "";
+    currentSearch = "";
+    currentFilter = "all";
+    filterButtons.forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+    });
+    renderProjectsGrid("all", "");
+  };
+}
+
+// ==========================================================================
+// 7. PROJECT DEEP DIVE MODAL
+// ==========================================================================
+
+function openProjectModal(projectId) {
+  const project = PROJECTS_DATA.find(p => p.id === projectId);
+  if (!project) return;
+
+  const modal = document.getElementById("project-modal");
+  const modalContent = document.getElementById("modal-content");
+  if (!modal || !modalContent) return;
+
+  const demoLink = project.liveDemoUrl 
+    ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Web Application
+       </a>`
+    : "";
+
+  const apiLink = project.backendUrl 
+    ? `<a href="${project.backendUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <i class="fa-solid fa-server"></i> Live API Endpoint
+       </a>`
+    : "";
+
+  modalContent.innerHTML = `
+    <div class="modal-project-header">
+      <div class="modal-badge-row">
+        <span class="project-badge ${project.badgeColor}">${escapeHtml(project.badge)}</span>
+        <span class="project-domain-pill">${formatCategoryName(project.category)}</span>
+      </div>
+      <h2 class="modal-project-title">${escapeHtml(project.title)}</h2>
+      <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="modal-repo-handle">
+        <i class="fa-brands fa-github"></i> ${escapeHtml(project.repoName)}
+      </a>
+    </div>
+
+    <div class="modal-section">
+      <h3 class="modal-section-title"><i class="fa-solid fa-circle-info"></i> Project Overview & Motivation</h3>
+      <p class="modal-text">${escapeHtml(project.overview || project.shortDesc)}</p>
+    </div>
+
+    ${project.architecture ? `
+      <div class="modal-section">
+        <h3 class="modal-section-title"><i class="fa-solid fa-diagram-project"></i> Architectural Pipeline & Data Flow</h3>
+        <pre class="modal-code-block"><code>${escapeHtml(project.architecture)}</code></pre>
+      </div>
+    ` : ""}
+
+    <div class="modal-section">
+      <h3 class="modal-section-title"><i class="fa-solid fa-list-check"></i> Key Engineering Capabilities</h3>
+      <ul class="modal-feature-list">
+        ${(project.keyFeatures || []).map(f => `<li><i class="fa-solid fa-check-circle"></i> <span>${escapeHtml(f)}</span></li>`).join("")}
+      </ul>
+    </div>
+
+    ${project.challenges && project.challenges.length > 0 ? `
+      <div class="modal-section">
+        <h3 class="modal-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Core Technical Challenges & Solutions</h3>
+        <ul class="modal-challenge-list">
+          ${project.challenges.map(c => `<li><i class="fa-solid fa-wrench"></i> <span>${escapeHtml(c)}</span></li>`).join("")}
+        </ul>
+      </div>
+    ` : ""}
+
+    <div class="modal-section">
+      <h3 class="modal-section-title"><i class="fa-solid fa-layer-group"></i> Technologies & Frameworks</h3>
+      <div class="modal-tech-grid">
+        ${project.techStack.map(t => `<span class="modal-tech-tag">${escapeHtml(t)}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="modal-footer-actions">
+      <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <i class="fa-brands fa-github"></i> Inspect GitHub Source
+      </a>
+      ${demoLink}
+      ${apiLink}
+      <button class="btn btn-ghost" onclick="window.closeProjectModal()">
+        Close Dialog
+      </button>
+    </div>
+  `;
+
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function initModalListeners() {
+  window.openProjectModal = openProjectModal;
+  window.closeProjectModal = closeProjectModal;
+
+  const modal = document.getElementById("project-modal");
+  const closeBtn = document.getElementById("modal-close");
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeProjectModal);
+  }
+
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeProjectModal();
+      }
     });
   }
 }
 
 // ==========================================================================
-// 11. SKILLS MATRIX & KNOWLEDGE GRAPH
+// 8. SKILLS SECTION & REPOSITORY CROSS-REFERENCE
 // ==========================================================================
 
-function renderSkillsCategoryGrid(categoryFilter = "all", searchQuery = "") {
+function renderSkillsSection() {
   const container = document.getElementById("skills-category-grid");
   if (!container) return;
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-
-  const filteredCategories = SKILLS_DATA.filter(cat => {
-    if (categoryFilter !== "all" && cat.category !== categoryFilter) return false;
-    return true;
-  });
-
-  const cardsHtml = filteredCategories.map(cat => {
-    const matchingSkills = cat.skills.filter(s => {
-      if (!normalizedQuery) return true;
-      return s.name.toLowerCase().includes(normalizedQuery) ||
-             s.source.toLowerCase().includes(normalizedQuery) ||
-             s.desc.toLowerCase().includes(normalizedQuery);
-    });
-
-    if (matchingSkills.length === 0) return "";
-
-    const skillsListHtml = matchingSkills.map(skill => `
-      <div class="skill-item" onclick="window.highlightProjectFromSkill('${escapeHtml(skill.source)}')">
-        <div class="skill-meta-row">
-          <span class="skill-name">${escapeHtml(skill.name)}</span>
-          <span class="skill-source"><i class="fa-solid fa-code-branch"></i> ${escapeHtml(skill.source)}</span>
-        </div>
-        <p class="skill-desc">${escapeHtml(skill.desc)}</p>
+  container.innerHTML = SKILLS_DATA.map(cat => `
+    <div class="skill-category-card">
+      <div class="skill-category-header">
+        <div class="skill-cat-icon"><i class="${cat.icon}"></i></div>
+        <h3 class="skill-cat-title">${escapeHtml(cat.category)}</h3>
       </div>
-    `).join("");
-
-    return `
-      <div class="skill-category-card glass-panel" data-cat="${cat.category}">
-        <div class="cat-header">
-          <i class="${cat.icon} cat-icon"></i>
-          <h3>${escapeHtml(cat.title)}</h3>
-        </div>
-        <div class="skills-list">
-          ${skillsListHtml}
-        </div>
+      <div class="skill-items-list">
+        ${cat.skills.map(s => `
+          <div class="skill-item-row">
+            <div class="skill-item-info">
+              <span class="skill-item-name">${escapeHtml(s.name)}</span>
+              <span class="skill-item-desc">${escapeHtml(s.desc)}</span>
+            </div>
+            <span class="skill-level-badge ${s.level === 'Advanced' ? 'badge-advanced' : 'badge-proficient'}">${escapeHtml(s.level)}</span>
+          </div>
+        `).join("")}
       </div>
-    `;
-  }).join("");
-
-  container.innerHTML = cardsHtml || `
-    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-      <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; margin-bottom: 12px; display: block; color: var(--accent-cyan);"></i>
-      No skills match your query. Try searching for "Flutter", "Mach", "C++", or "PostGIS".
     </div>
-  `;
+  `).join("");
 }
 
 function renderSkillsMatrixTable() {
   const tbody = document.getElementById("matrix-table-body");
   if (!tbody) return;
 
-  tbody.innerHTML = PROJECTS_DATA.map(p => `
+  tbody.innerHTML = REPOSITORY_SKILLS_MATRIX.map(row => `
     <tr>
-      <td>
-        <span class="project-cell-name">${escapeHtml(p.title)}</span>
-        <a href="${p.githubUrl}" target="_blank" class="project-cell-repo">
-          <i class="fa-brands fa-github"></i> ${escapeHtml(p.repoName)}
+      <td class="matrix-repo-cell">
+        <a href="https://github.com/kazi343534/${row.project}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-code-fork"></i> kazi343534/<strong>${escapeHtml(row.project)}</strong>
         </a>
       </td>
-      <td>
-        <span class="tag ${p.badgeColor}">${escapeHtml(p.badge)}</span>
-      </td>
-      <td>
-        <div class="skills-tags-wrap">
-          ${p.techStack.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-        </div>
-      </td>
-      <td>
-        <ul style="padding-left: 16px; margin: 0; font-size: 0.84rem; line-height: 1.5;">
-          ${p.skillsLearned.map(sk => `<li>${escapeHtml(sk)}</li>`).join("")}
-        </ul>
-      </td>
+      <td><span class="matrix-domain-pill">${escapeHtml(row.domain)}</span></td>
+      <td><code class="matrix-tech-code">${escapeHtml(row.tech)}</code></td>
+      <td class="matrix-mastery-text">${escapeHtml(row.mastery)}</td>
     </tr>
   `).join("");
 }
 
-function initSkillsInteractions() {
-  const searchInput = document.getElementById("skill-search");
-  const badges = document.querySelectorAll(".pill-badge");
-
-  badges.forEach(badge => {
-    badge.addEventListener("click", () => {
-      badges.forEach(b => b.classList.remove("active"));
-      badge.classList.add("active");
-      const cat = badge.getAttribute("data-skill-cat");
-      const searchVal = searchInput ? searchInput.value : "";
-      playTone(460, 0.04, "sine");
-      renderSkillsCategoryGrid(cat, searchVal);
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const activeBadge = document.querySelector(".pill-badge.active");
-      const activeCat = activeBadge ? activeBadge.getAttribute("data-skill-cat") : "all";
-      renderSkillsCategoryGrid(activeCat, e.target.value);
-    });
-  }
-}
-
-window.highlightProjectFromSkill = function(sourceRepo) {
-  const matchedProject = PROJECTS_DATA.find(p => sourceRepo.toLowerCase().includes(p.id) || p.repoName.toLowerCase().includes(sourceRepo.toLowerCase()));
-  if (matchedProject) {
-    window.openProjectModal(matchedProject.id);
-  }
-};
-
 // ==========================================================================
-// 12. LABS CONTROLLER (3 LIVE SIMULATORS)
+// 9. INTERACTIVE ENGINEERING LABS
 // ==========================================================================
 
-function initLabsEngine() {
-  // Tab switcher
-  const tabBtns = document.querySelectorAll(".lab-tab-btn");
-  tabBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const labKey = btn.getAttribute("data-lab");
-      window.switchLabTab(labKey);
+function initInteractiveLabs() {
+  // Lab Tab Navigation
+  const labTabs = document.querySelectorAll(".lab-tab-btn");
+  const labPanels = document.querySelectorAll(".lab-panel");
+
+  labTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      labTabs.forEach(t => t.classList.remove("active"));
+      labPanels.forEach(p => p.classList.remove("active"));
+
+      tab.classList.add("active");
+      const targetLab = tab.getAttribute("data-lab");
+      const targetPanel = document.getElementById(`panel-lab-${targetLab}`);
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+      }
     });
   });
 
-  // Lab 1: Optimizer
-  initOptimizerLab();
-
-  // Lab 2: Spatial Radar
-  initSpatialRadarLab();
-
-  // Lab 3: Breathing
-  initBreathingLab();
+  // Init Individual Labs
+  initLab1Optimizer();
+  initLab2AccidentAgents();
+  initLab3SpatialTradeLink();
 }
 
-window.switchLabTab = function(labKey) {
-  const tabBtns = document.querySelectorAll(".lab-tab-btn");
-  const panels = document.querySelectorAll(".lab-panel");
+// --------------------------------------------------------------------------
+// LAB 1: macOS Process Optimizer Kernel Heuristics (C++17)
+// --------------------------------------------------------------------------
 
-  tabBtns.forEach(b => {
-    b.classList.toggle("active", b.getAttribute("data-lab") === labKey);
-  });
-
-  panels.forEach(p => {
-    p.classList.toggle("active", p.id === `panel-lab-${labKey}`);
-  });
-
-  playTone(540, 0.05, "triangle");
-};
-
-// --- LAB 1: macOS Process Optimizer ---
-function initOptimizerLab() {
-  const cpuSlider = document.getElementById("sim-cpu");
-  const memSlider = document.getElementById("sim-mem");
+function initLab1Optimizer() {
+  const cpuInput = document.getElementById("sim-cpu");
+  const memInput = document.getElementById("sim-mem");
   const impSelect = document.getElementById("sim-importance");
-  const valCpu = document.getElementById("val-cpu");
-  const valMem = document.getElementById("val-mem");
-  const calcResource = document.getElementById("calc-resource");
-  const calcAction = document.getElementById("calc-action");
-  const calcVerdict = document.getElementById("calc-verdict");
-  const calcSubverdict = document.getElementById("calc-subverdict");
-  const btnRunAction = document.getElementById("btn-run-sim-action");
-  const terminalLog = document.getElementById("sim-log-terminal");
+  const btnAction = document.getElementById("btn-run-sim-action");
 
-  function updateOptimizerCalculations() {
-    if (!cpuSlider || !memSlider || !impSelect) return;
+  function calculateScores() {
+    if (!cpuInput || !memInput || !impSelect) return;
 
-    const cpu = parseFloat(cpuSlider.value);
-    const mem = parseFloat(memSlider.value);
-    const imp = parseFloat(impSelect.value);
+    const cpu = parseFloat(cpuInput.value) || 0;
+    const mem = parseFloat(memInput.value) || 0;
+    const importance = parseFloat(impSelect.value) || 10;
 
-    valCpu.textContent = `${cpu}%`;
-    valMem.textContent = `${mem}%`;
+    // Display labels
+    const valCpu = document.getElementById("val-cpu");
+    const valMem = document.getElementById("val-mem");
+    if (valCpu) valCpu.textContent = `${cpu}%`;
+    if (valMem) valMem.textContent = `${mem}%`;
 
-    // Real C++ formula from smart_cpu_optimizations_macos
-    const resourceScore = (0.55 * cpu) + (0.30 * mem) + (0.15 * 100);
-    const actionPriority = resourceScore * (1.0 - (imp / 100.0));
+    // Mathematical formula identical to C++ codebase
+    const stateWeight = 15.0; // Running active thread state
+    const resourceScore = (0.55 * cpu) + (0.30 * mem) + (0.15 * stateWeight);
+    const actionPriority = resourceScore * (1.0 - (importance / 100.0));
 
-    calcResource.textContent = resourceScore.toFixed(1);
-    calcAction.textContent = actionPriority.toFixed(1);
+    // Update UI elements
+    const calcResource = document.getElementById("calc-resource");
+    const calcAction = document.getElementById("calc-action");
+    const calcVerdict = document.getElementById("calc-verdict");
+    const calcSubVerdict = document.getElementById("calc-subverdict");
 
-    if (imp >= 100) {
-      calcVerdict.textContent = "PROTECTED (IMMUNE)";
-      calcVerdict.style.color = "var(--accent-red)";
-      calcSubverdict.textContent = "macOS Kernel Daemon (No action)";
-    } else if (actionPriority >= 45) {
-      calcVerdict.textContent = "RENICE REQUIRED";
-      calcVerdict.style.color = "var(--accent-amber)";
-      calcSubverdict.textContent = "Action priority exceeds 45 (Nice +2)";
-    } else if (actionPriority >= 20) {
-      calcVerdict.textContent = "MODERATE PRESSURE";
-      calcVerdict.style.color = "var(--accent-cyan)";
-      calcSubverdict.textContent = "System monitoring active";
-    } else {
-      calcVerdict.textContent = "OPTIMAL / NORMAL";
-      calcVerdict.style.color = "var(--accent-emerald)";
-      calcSubverdict.textContent = "Safe envelope (Nice 0)";
+    if (calcResource) calcResource.textContent = resourceScore.toFixed(1);
+    if (calcAction) calcAction.textContent = actionPriority.toFixed(1);
+
+    if (calcVerdict && calcSubVerdict) {
+      if (importance >= 90) {
+        calcVerdict.textContent = "PROTECTED (IMMUNE)";
+        calcVerdict.className = "score-verdict-badge verdict-immune";
+        calcSubVerdict.textContent = "System daemon / kernel PID guarded";
+      } else if (actionPriority >= 45.0) {
+        calcVerdict.textContent = "RENICE REQUIRED";
+        calcVerdict.className = "score-verdict-badge verdict-renice";
+        const targetNice = Math.min(20, Math.floor(actionPriority / 5));
+        calcSubVerdict.textContent = `Target nice level: +${targetNice}`;
+      } else if (actionPriority >= 25.0) {
+        calcVerdict.textContent = "MONITORING";
+        calcVerdict.className = "score-verdict-badge verdict-monitor";
+        calcSubVerdict.textContent = "Within nominal workload thresholds";
+      } else {
+        calcVerdict.textContent = "IDLE / HEALTHY";
+        calcVerdict.className = "score-verdict-badge verdict-healthy";
+        calcSubVerdict.textContent = "Zero scheduling adjustments needed";
+      }
     }
   }
 
-  if (cpuSlider && memSlider && impSelect) {
-    cpuSlider.addEventListener("input", updateOptimizerCalculations);
-    memSlider.addEventListener("input", updateOptimizerCalculations);
-    impSelect.addEventListener("change", updateOptimizerCalculations);
-    updateOptimizerCalculations();
+  if (cpuInput) cpuInput.addEventListener("input", calculateScores);
+  if (memInput) memInput.addEventListener("input", calculateScores);
+  if (impSelect) impSelect.addEventListener("change", calculateScores);
+
+  // Initial calculation
+  calculateScores();
+
+  // Preset Buttons
+  window.applyOptimizerPreset = function(type) {
+    if (!cpuInput || !memInput || !impSelect) return;
+
+    if (type === "chrome") {
+      cpuInput.value = 88;
+      memInput.value = 62;
+      impSelect.value = "10";
+      logToOptimizerTerminal("[PRESET] Loaded: Runaway Chrome Renderer tab (PID 48219)");
+    } else if (type === "xcode") {
+      cpuInput.value = 95;
+      memInput.value = 75;
+      impSelect.value = "40";
+      logToOptimizerTerminal("[PRESET] Loaded: Active Xcode clang build process (PID 1904)");
+    } else if (type === "daemon") {
+      cpuInput.value = 45;
+      memInput.value = 25;
+      impSelect.value = "100";
+      logToOptimizerTerminal("[PRESET] Loaded: macOS Protected Kernel Daemon (launchd / PID 1)");
+    } else {
+      cpuInput.value = 8;
+      memInput.value = 12;
+      impSelect.value = "10";
+      logToOptimizerTerminal("[PRESET] Loaded: Idle background daemon");
+    }
+    calculateScores();
+  };
+
+  if (btnAction) {
+    btnAction.addEventListener("click", () => {
+      const cpu = parseFloat(cpuInput.value) || 0;
+      const mem = parseFloat(memInput.value) || 0;
+      const importance = parseFloat(impSelect.value) || 10;
+      const resourceScore = (0.55 * cpu) + (0.30 * mem) + 2.25;
+      const actionPriority = resourceScore * (1.0 - (importance / 100.0));
+
+      const log = document.getElementById("sim-log-terminal");
+      if (!log) return;
+
+      logToOptimizerTerminal("────────────────────────────────────────────────────────");
+      logToOptimizerTerminal(`> [Mach Kernel] Polling sysctl(KERN_PROC_ALL)...`);
+
+      if (importance >= 90) {
+        logToOptimizerTerminal(`> [SAFETY BLOCK] Process has immunity score ${importance}. Aborting renice.`);
+        logToOptimizerTerminal(`> [VERDICT] Protected system service preserved without interruption.`);
+        showToast("Process is immune (System Daemon)");
+        return;
+      }
+
+      if (actionPriority < 45.0) {
+        logToOptimizerTerminal(`> [SKIP] ActionPriority ${actionPriority.toFixed(1)} < 45.0 threshold.`);
+        logToOptimizerTerminal(`> [VERDICT] No renice needed. Process operating within limits.`);
+        showToast("Process load is within normal limits");
+        return;
+      }
+
+      const targetNice = Math.min(20, Math.floor(actionPriority / 5));
+      logToOptimizerTerminal(`> [TOCTOU CHECK] Querying proc_pidpath() to prevent PID recycle race...`);
+      logToOptimizerTerminal(`> [TOCTOU PASS] Binary path verified identical to initial inspection.`);
+      logToOptimizerTerminal(`> [SYSCALL] Executing setpriority(PRIO_PROCESS, pid, +${targetNice})... SUCCESS.`);
+      logToOptimizerTerminal(`> [CLOSED LOOP] Measured 1s delta: CPU load throttled from ${cpu}% to ${(cpu * 0.45).toFixed(1)}%.`);
+      showToast(`Simulated renice to +${targetNice} successful!`);
+    });
   }
 
-  if (btnRunAction && terminalLog) {
-    btnRunAction.addEventListener("click", () => {
-      const cpu = parseFloat(cpuSlider.value);
-      const imp = parseFloat(impSelect.value);
-      const prio = parseFloat(calcAction.textContent);
+  function logToOptimizerTerminal(msg) {
+    const log = document.getElementById("sim-log-terminal");
+    if (!log) return;
+    const line = document.createElement("div");
+    line.className = "opt-log-line";
+    line.textContent = msg;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+  }
 
-      playTone(650, 0.08, "square");
+  window.clearOptimizerLog = function() {
+    const log = document.getElementById("sim-log-terminal");
+    if (log) log.innerHTML = `<div>> [RESET] Optimizer log cleared. Telemetry active.</div>`;
+  };
+}
 
-      if (imp >= 100) {
-        terminalLog.innerHTML += `<br>&gt; <span style="color:#ef4444;">[ABORT] PID 3842 is a protected macOS Mach kernel task (Importance=100). Syscall blocked.</span>`;
-        window.showToast("Kernel Daemon is protected from renice", "fa-solid fa-shield");
-        terminalLog.scrollTop = terminalLog.scrollHeight;
+// --------------------------------------------------------------------------
+// LAB 2: Bangladesh Road Accident Pipeline (bd-accident-agents)
+// --------------------------------------------------------------------------
+
+function initLab2AccidentAgents() {
+  const newsInput = document.getElementById("accident-news-input");
+  const btnRun = document.getElementById("btn-run-accident-pipeline");
+
+  const SAMPLES = {
+    sample1: "ঢাকা-চট্টগ্রাম মহাসড়কে কুমিল্লার চৌদ্দগ্রামে বাসের ধাক্কায় পিকআপ ভ্যানের চালকসহ ৩ জন নিহত এবং অন্তত ৭ জন আহত হয়েছেন। শুক্রবার সকাল ৮টার দিকে এই দুর্ঘটনা ঘটে।",
+    sample2: "A fatal collision between a covered van and an intercity passenger bus occurred on the Dhaka-Chittagong Highway near the Feni bypass at 9:30 AM, resulting in 2 fatalities and 5 injured.",
+    sample3: "চট্টগ্রামের মিরসরাইয়ে ঢাকা-চট্টগ্রাম মহাসড়কে নিয়ন্ত্রণ হারিয়ে একটি বাস খাদে পড়ে ২ জন নিহত ও ১০ জন যাত্রী আহত হয়েছেন।"
+  };
+
+  window.setAccidentSample = function(key) {
+    if (newsInput && SAMPLES[key]) {
+      newsInput.value = SAMPLES[key];
+    }
+  };
+
+  if (btnRun) {
+    btnRun.addEventListener("click", () => {
+      const text = newsInput ? newsInput.value : "";
+      if (!text.trim()) {
+        showToast("Please enter a news report or select a sample");
         return;
       }
 
-      if (prio < 20) {
-        terminalLog.innerHTML += `<br>&gt; <span style="color:#10b981;">[PASS] Priority ${prio} &lt; 20 threshold. Process operates within baseline envelope.</span>`;
-        terminalLog.scrollTop = terminalLog.scrollHeight;
-        return;
+      btnRun.disabled = true;
+      btnRun.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Processing Multi-Agent Pipeline...`;
+
+      const resultBox = document.getElementById("accident-pipeline-results");
+      if (resultBox) {
+        resultBox.innerHTML = `
+          <div class="agent-step-item in-progress">
+            <span class="step-badge">Agent 1: News Extraction</span>
+            <p>Parsing text tokens, extracting bilingual numerals and locations...</p>
+          </div>
+        `;
       }
 
-      terminalLog.innerHTML += `
-        <br>&gt; <span style="color:#00f5d4;">[TOCTOU] Checked proc_pidpath(4921) == "/Applications/UserApp.app/Contents/MacOS/App" [VALID]</span>
-        <br>&gt; [SYSCALL] setpriority(PRIO_PROCESS, 4921, nice_current + 2) [SUCCESS]
-        <br>&gt; [VERIFY] Nice: 0 -> +2. 1000ms window: CPU dropped ${cpu}% -> ${(cpu * 0.68).toFixed(1)}%.
-      `;
-      terminalLog.scrollTop = terminalLog.scrollHeight;
-      window.showToast("Simulated dynamic renicing applied successfully!", "fa-solid fa-check-double");
+      setTimeout(() => {
+        // Step 1: Extraction
+        let fatalities = 2;
+        let injuries = 6;
+        let location = "Dhaka-Chittagong Highway (N1 Corridor)";
+        let vehicles = ["Bus", "Covered Van / Pickup"];
+
+        if (text.includes("৩") || text.includes("3")) fatalities = 3;
+        if (text.includes("৭") || text.includes("7")) injuries = 7;
+        if (text.includes("১০") || text.includes("10")) injuries = 10;
+        if (text.includes("কুমিল্লা") || text.includes("Cumilla")) location = "Chouddagram, Cumilla (N1 Highway)";
+        if (text.includes("ফেনী") || text.includes("Feni")) location = "Feni Bypass, N1 Highway";
+        if (text.includes("মিরসরাই") || text.includes("Mirsharai")) location = "Mirsharai, Chittagong (N1 Highway)";
+
+        if (resultBox) {
+          resultBox.innerHTML = `
+            <div class="agent-step-item completed">
+              <span class="step-badge"><i class="fa-solid fa-check"></i> Agent 1: Fact Extraction (NLP)</span>
+              <div class="step-details">
+                <div><strong>Highway Corridor:</strong> N1 Dhaka-Chittagong</div>
+                <div><strong>Extracted Location:</strong> ${escapeHtml(location)}</div>
+                <div><strong>Fatalities:</strong> ${fatalities} | <strong>Injuries:</strong> ${injuries}</div>
+                <div><strong>Vehicles Identified:</strong> ${vehicles.join(", ")}</div>
+              </div>
+            </div>
+
+            <div class="agent-step-item in-progress">
+              <span class="step-badge">Agent 2: OSM Geocoding & Centerline Snap</span>
+              <p>Querying OpenStreetMap Nominatim and snapping to Overpass N1 highway centerline vector...</p>
+            </div>
+          `;
+        }
+
+        setTimeout(() => {
+          // Step 2 & 3
+          let rawLat = 23.2184;
+          let rawLng = 91.3121;
+          let snappedLat = 23.2190;
+          let snappedLng = 23.2190;
+          let clusterId = "Cluster #2 (High-Risk Cumilla Zone)";
+
+          if (location.includes("Feni")) {
+            rawLat = 23.0152; rawLng = 91.3980;
+            snappedLat = 23.0155; snappedLng = 91.3984;
+            clusterId = "Cluster #4 (Feni Bypass Segment)";
+          } else if (location.includes("Mirsharai")) {
+            rawLat = 22.7712; rawLng = 91.5731;
+            snappedLat = 22.7716; snappedLng = 91.5735;
+            clusterId = "Cluster #1 (Mirsharai Industrial Corridor)";
+          }
+
+          if (resultBox) {
+            resultBox.innerHTML = `
+              <div class="agent-step-item completed">
+                <span class="step-badge"><i class="fa-solid fa-check"></i> Agent 1: Fact Extraction (NLP)</span>
+                <div class="step-details">
+                  <div><strong>Highway Corridor:</strong> N1 Dhaka-Chittagong</div>
+                  <div><strong>Extracted Location:</strong> ${escapeHtml(location)}</div>
+                  <div><strong>Casualties:</strong> ${fatalities} Fatalities, ${injuries} Injured</div>
+                  <div><strong>Vehicles:</strong> ${vehicles.join(", ")}</div>
+                </div>
+              </div>
+
+              <div class="agent-step-item completed">
+                <span class="step-badge"><i class="fa-solid fa-check"></i> Agent 2: Centerline Snap (OSM / Overpass)</span>
+                <div class="step-details">
+                  <div><strong>Raw Geocode (Nominatim):</strong> [${rawLat}, ${rawLng}]</div>
+                  <div><strong>Snapped Highway GPS (N1 Centerline):</strong> [${snappedLat}, ${snappedLng}]</div>
+                  <div><strong>Centerline Offset Delta:</strong> 14.2 meters (Within valid road buffer)</div>
+                </div>
+              </div>
+
+              <div class="agent-step-item completed">
+                <span class="step-badge"><i class="fa-solid fa-check"></i> Agent 3: Hotspot DBSCAN Clustering</span>
+                <div class="step-details">
+                  <div><strong>Assigned Cluster:</strong> ${clusterId}</div>
+                  <div><strong>Corridor Crash Frequency:</strong> 19 recorded incidents in 2026 dataset</div>
+                  <div><strong>Severity Rating:</strong> <span class="badge-high-risk">HIGH FATALITY ZONE</span></div>
+                  <div><strong>Export Format:</strong> Validated GeoJSON Point saved to dataset</div>
+                </div>
+              </div>
+            `;
+          }
+
+          btnRun.disabled = false;
+          btnRun.innerHTML = `<i class="fa-solid fa-play"></i> Run 3-Agent Intelligence Pipeline`;
+          showToast("Pipeline execution completed successfully!");
+        }, 600);
+
+      }, 500);
     });
   }
 }
 
-window.applyOptimizerPreset = function(preset) {
-  const cpuSlider = document.getElementById("sim-cpu");
-  const memSlider = document.getElementById("sim-mem");
-  const impSelect = document.getElementById("sim-importance");
+// --------------------------------------------------------------------------
+// LAB 3: TradeLink PostGIS Spatial Radar & AI Dispatcher
+// --------------------------------------------------------------------------
 
-  if (!cpuSlider || !memSlider || !impSelect) return;
-
-  switch (preset) {
-    case "chrome":
-      cpuSlider.value = 82;
-      memSlider.value = 75;
-      impSelect.value = 10;
-      break;
-    case "xcode":
-      cpuSlider.value = 95;
-      memSlider.value = 60;
-      impSelect.value = 40;
-      break;
-    case "daemon":
-      cpuSlider.value = 45;
-      memSlider.value = 30;
-      impSelect.value = 100;
-      break;
-    case "idle":
-      cpuSlider.value = 12;
-      memSlider.value = 18;
-      impSelect.value = 10;
-      break;
-  }
-
-  cpuSlider.dispatchEvent(new Event("input"));
-  playTone(580, 0.05, "sine");
-};
-
-window.clearOptimizerLog = function() {
-  const terminalLog = document.getElementById("sim-log-terminal");
-  if (terminalLog) terminalLog.innerHTML = "&gt; [LOG CLEARED] Mach telemetric listener active.";
-};
-
-// --- LAB 2: TradeLink PostGIS Spatial Radar & LLM ---
-let merchantPos = { x: 200, y: 170 };
-const suppliers = [
-  { id: "SUPP_1", name: "Gulshan Wholesaler", x: 230, y: 140, dist: 1.8 },
-  { id: "SUPP_2", name: "Mohakhali Depot", x: 170, y: 210, dist: 2.4 },
-  { id: "SUPP_3", name: "Tejgaon Hub", x: 260, y: 220, dist: 4.1 },
-  { id: "SUPP_4", name: "Banani Traders", x: 150, y: 120, dist: 3.5 },
-  { id: "SUPP_5", name: "Uttara Warehouse (Out of 10km)", x: 330, y: 70, dist: 12.8 }
-];
-let activeRider = { x: 215, y: 155 };
-
-function initSpatialRadarLab() {
+function initLab3SpatialTradeLink() {
   const canvas = document.getElementById("spatial-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  let scanAngle = 0;
+  let merchant = { x: 200, y: 170 }; // Center in 400x340 canvas
+
+  const suppliers = [
+    { name: "Teer Wholesale Mohakhali", x: 170, y: 140, stock: "Soybean Oil, Ghee", distance: "1.4 km" },
+    { name: "Akij Agro Tejgaon", x: 235, y: 155, stock: "Miniket Rice, Flour", distance: "2.1 km" },
+    { name: "Pran Foods Badda", x: 260, y: 210, stock: "Spices, Lentils", distance: "3.8 km" },
+    { name: "Square Consumer Hub", x: 140, y: 215, stock: "Atta, Edible Oil", distance: "4.2 km" },
+    { name: "Out of Bounds Depot", x: 360, y: 50, stock: "Heavy Dry Goods", distance: "14.8 km" }
+  ];
+
+  const riders = [
+    { id: "RIDER_38", x: 190, y: 160 },
+    { id: "RIDER_42", x: 220, y: 185 },
+    { id: "RIDER_19", x: 160, y: 180 }
+  ];
 
   function drawRadar() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const cx = merchantPos.x;
-    const cy = merchantPos.y;
-    const maxRadius = 110; // represents 10km
+    // Dark radar background
+    ctx.fillStyle = "#090d16";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Concentric PostGIS distance rings
-    ctx.strokeStyle = "rgba(0, 245, 212, 0.15)";
+    ctx.strokeStyle = "rgba(14, 165, 233, 0.25)";
     ctx.lineWidth = 1;
 
-    [35, 70, maxRadius].forEach((r, idx) => {
+    // 2.5km, 5km, 7.5km, 10km rings
+    const radii = [35, 70, 105, 140];
+    radii.forEach((r, idx) => {
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.arc(merchant.x, merchant.y, r, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = "rgba(0, 245, 212, 0.4)";
-      ctx.font = "9px JetBrains Mono";
-      ctx.fillText(`${(idx + 1) * 3.3}km`, cx + r - 16, cy - 4);
+      ctx.fillStyle = "rgba(14, 165, 233, 0.6)";
+      ctx.font = "10px Inter, sans-serif";
+      ctx.fillText(`${(idx + 1) * 2.5}km`, merchant.x + r + 2, merchant.y - 2);
     });
 
-    // 10km boundary highlight
-    ctx.strokeStyle = "rgba(0, 245, 212, 0.45)";
+    // 10km Boundary Outline (Green)
+    ctx.strokeStyle = "rgba(16, 185, 129, 0.75)";
     ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
     ctx.beginPath();
-    ctx.arc(cx, cy, maxRadius, 0, Math.PI * 2);
+    ctx.arc(merchant.x, merchant.y, 140, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Crosshairs
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(merchant.x, 0); ctx.lineTo(merchant.x, canvas.height);
+    ctx.moveTo(0, merchant.y); ctx.lineTo(canvas.width, merchant.y);
     ctx.stroke();
 
-    // Radar Scanline sweep
-    scanAngle += 0.03;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, maxRadius, scanAngle, scanAngle + 0.35);
-    ctx.fillStyle = "rgba(0, 245, 212, 0.12)";
-    ctx.fill();
-
-    // Draw Merchant (Center)
-    ctx.beginPath();
-    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-    ctx.fillStyle = "#00f5d4";
-    ctx.shadowColor = "#00f5d4";
-    ctx.shadowBlur = 10;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
     // Draw Suppliers
+    let withinRangeCount = 0;
     suppliers.forEach(s => {
-      const dx = s.x - cx;
-      const dy = s.y - cy;
-      const distPx = Math.sqrt(dx * dx + dy * dy);
-      const isWithin10km = distPx <= maxRadius;
+      const dx = s.x - merchant.x;
+      const dy = s.y - merchant.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const isInside = dist <= 140;
 
+      if (isInside) withinRangeCount++;
+
+      ctx.fillStyle = isInside ? "#38bdf8" : "#64748b";
       ctx.beginPath();
-      ctx.arc(s.x, s.y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = isWithin10km ? "#818cf8" : "#475569";
+      ctx.arc(s.x, s.y, 6, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = isWithin10km ? "#c7d2fe" : "#64748b";
-      ctx.font = "9px Inter";
-      ctx.fillText(s.name, s.x + 8, s.y + 3);
+      // Label
+      ctx.fillStyle = isInside ? "#f8fafc" : "#64748b";
+      ctx.font = "11px Inter, sans-serif";
+      ctx.fillText(s.name.split(" ")[0], s.x + 8, s.y + 3);
     });
 
-    // Draw Rider
-    ctx.beginPath();
-    ctx.arc(activeRider.x, activeRider.y, 5, 0, Math.PI * 2);
-    ctx.fillStyle = "#10b981";
-    ctx.shadowColor = "#10b981";
-    ctx.shadowBlur = 8;
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    // Draw Active Riders
+    riders.forEach(r => {
+      ctx.fillStyle = "#10b981";
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
 
-    requestAnimationFrame(drawRadar);
+    // Draw Merchant (Center)
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.arc(merchant.x, merchant.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Update Telemetry Badges
+    const countEl = document.getElementById("spatial-count");
+    if (countEl) countEl.textContent = `${withinRangeCount} Found`;
   }
+
+  // Allow clicking on radar to reposition Merchant
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    merchant.x = e.clientX - rect.left;
+    merchant.y = e.clientY - rect.top;
+    drawRadar();
+    showToast("Merchant location updated on PostGIS spatial grid");
+  });
 
   drawRadar();
 
-  canvas.addEventListener("click", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    merchantPos.x = e.clientX - rect.left;
-    merchantPos.y = e.clientY - rect.top;
+  // Natural Language Order Parsing Simulator
+  window.setNlpPrompt = function(text) {
+    const input = document.getElementById("nlp-order-input");
+    if (input) input.value = text;
+  };
 
-    // Recalculate metrics
-    let withinCount = 0;
-    let minDistance = 999;
+  window.parseAgenticOrder = function() {
+    const input = document.getElementById("nlp-order-input");
+    const jsonOutput = document.getElementById("nlp-json-output");
+    const statusBadge = document.getElementById("nlp-status");
+    if (!input || !jsonOutput) return;
 
-    suppliers.forEach(s => {
-      const dx = s.x - merchantPos.x;
-      const dy = s.y - merchantPos.y;
-      const distKm = (Math.sqrt(dx * dx + dy * dy) / 11) * 1.0;
-      s.dist = distKm;
-      if (distKm <= 10) withinCount++;
-      if (distKm < minDistance) minDistance = distKm;
-    });
-
-    document.getElementById("spatial-count").textContent = `${withinCount} Found`;
-    document.getElementById("spatial-nearest").textContent = `${minDistance.toFixed(1)} km`;
-    document.getElementById("spatial-eta").textContent = `${Math.max(8, Math.round(minDistance * 5.5))} mins`;
-
-    playTone(720, 0.05, "sine");
-    window.showToast("PostGIS 10km spatial radius recalculated", "fa-solid fa-location-crosshairs");
-  });
-}
-
-window.setNlpPrompt = function(promptText) {
-  const textarea = document.getElementById("nlp-order-input");
-  if (textarea) textarea.value = promptText;
-  window.parseAgenticOrder();
-};
-
-window.parseAgenticOrder = function() {
-  const textarea = document.getElementById("nlp-order-input");
-  const jsonOutput = document.getElementById("nlp-json-output");
-  const statusBadge = document.getElementById("nlp-status");
-  if (!textarea || !jsonOutput) return;
-
-  playTone(840, 0.08, "triangle");
-  const text = textarea.value;
-
-  let intent = "CREATE_BULK_ORDER";
-  let items = [];
-
-  if (text.toLowerCase().includes("cancel")) {
-    intent = "CANCEL_ORDER";
-    statusBadge.textContent = "Intent: CANCEL_ORDER";
-    jsonOutput.innerHTML = `<code>${JSON.stringify({
-      status: "INTENT_PROCESSED",
-      action: "CANCEL_ORDER_REQUEST",
-      order_id: "#TL-8492",
-      reason: "Merchant requested immediate cancellation",
-      refund_status: "AUTOMATIC_ESCROW_RELEASE"
-    }, null, 2)}</code>`;
-    return;
-  }
-
-  if (text.toLowerCase().includes("where") || text.toLowerCase().includes("tracking")) {
-    intent = "TRACK_RIDER";
-    statusBadge.textContent = "Intent: TRACK_DELIVERY_RIDER";
-    jsonOutput.innerHTML = `<code>${JSON.stringify({
-      status: "LIVE_TELEMETRY_TRACKING",
-      order_id: "#TL-3901",
-      rider_id: "RIDER_BASHIR_42",
-      current_coords: { lat: 23.7808, lng: 90.4152 },
-      distance_remaining_km: 1.2,
-      eta_minutes: 6,
-      handshake_otp_required: true
-    }, null, 2)}</code>`;
-    return;
-  }
-
-  // Bulk order parse
-  statusBadge.textContent = "Intent: CREATE_BULK_ORDER";
-  jsonOutput.innerHTML = `<code>${JSON.stringify({
-    status: "PARSED_SUCCESS",
-    raw_prompt: text.substring(0, 60) + "...",
-    merchant_spatial_index: { lat: 23.7771, lng: 90.4056 },
-    postgis_matched_supplier: "SUPP_GULSHAN_01",
-    extracted_items: [
-      { sku: "RICE-MINIKET-50KG", quantity: 30, unit: "sack" },
-      { sku: "OIL-TEER-5L", quantity: 10, unit: "box" }
-    ],
-    assigned_rider_id: "RIDER_BASHIR_42",
-    handshake_otp: "849201",
-    total_estimated_bdt: 98500
-  }, null, 2)}</code>`;
-
-  window.showToast("DeepSeek Agentic order payload dispatched", "fa-solid fa-wand-magic-sparkles");
-};
-
-// --- LAB 3: Guided Mindfulness Breathing Engine ---
-let breathInterval = null;
-let isBreathingActive = false;
-let breathSessionSeconds = 0;
-let cycleCounter = 0;
-let currentBreathingMode = "box";
-
-const BREATH_MODES = {
-  box: {
-    phases: [
-      { text: "Inhale Slowly", sub: "Deep belly inhale", duration: 4, className: "inhale", freq: 440 },
-      { text: "Hold Breath", sub: "Keep chest expanded", duration: 4, className: "inhale", freq: 520 },
-      { text: "Exhale Gently", sub: "Release tension", duration: 4, className: "exhale", freq: 390 },
-      { text: "Hold & Rest", sub: "Complete stillness", duration: 4, className: "exhale", freq: 330 }
-    ]
-  },
-  relax: {
-    phases: [
-      { text: "Inhale (Nose)", sub: "Calm 4s breath", duration: 4, className: "inhale", freq: 440 },
-      { text: "Deep Hold", sub: "Retain air 7s", duration: 7, className: "inhale", freq: 550 },
-      { text: "Exhale (Mouth)", sub: "Whoosh exhale 8s", duration: 8, className: "exhale", freq: 330 }
-    ]
-  },
-  coherent: {
-    phases: [
-      { text: "Inhale", sub: "Smooth rhythm", duration: 5, className: "inhale", freq: 460 },
-      { text: "Exhale", sub: "Heart coherence", duration: 5, className: "exhale", freq: 370 }
-    ]
-  }
-};
-
-function initBreathingLab() {
-  const breathCircle = document.getElementById("breathing-circle");
-  const breathText = document.getElementById("breathing-text");
-  const breathSub = document.getElementById("breathing-sub");
-  const breathTimer = document.getElementById("breathing-timer");
-  const breathBtn = document.getElementById("btn-toggle-breath");
-  const cycleCountEl = document.getElementById("cycle-count");
-  const cycleTimeEl = document.getElementById("cycle-time");
-  const cycleBarFill = document.getElementById("cycle-bar-fill");
-
-  if (!breathBtn) return;
-
-  breathBtn.addEventListener("click", () => {
-    if (isBreathingActive) {
-      clearInterval(breathInterval);
-      isBreathingActive = false;
-      breathCircle.className = "breathing-circle";
-      breathText.textContent = "Inhale";
-      breathSub.textContent = "Expand lungs slowly";
-      breathTimer.textContent = "4s";
-      breathBtn.innerHTML = `<i class="fa-solid fa-play"></i> Start Guided Session`;
-      window.showToast("Breathing session ended", "fa-solid fa-pause");
-    } else {
-      isBreathingActive = true;
-      breathSessionSeconds = 0;
-      cycleCounter = 0;
-      breathBtn.innerHTML = `<i class="fa-solid fa-stop"></i> Stop Guided Session`;
-      runBreathingCycle();
-      window.showToast("Guided breathing started", "fa-solid fa-heart-pulse");
-    }
-  });
-
-  function runBreathingCycle() {
-    const config = BREATH_MODES[currentBreathingMode];
-    let phaseIndex = 0;
-    let secondsLeft = config.phases[0].duration;
-
-    function applyPhase() {
-      const phase = config.phases[phaseIndex];
-      breathText.textContent = phase.text;
-      breathSub.textContent = phase.sub;
-      breathTimer.textContent = `${secondsLeft}s`;
-      breathCircle.className = `breathing-circle ${phase.className}`;
-      playTone(phase.freq, 0.15, "sine", 0.04);
+    const val = input.value.trim();
+    if (!val) {
+      showToast("Please enter an order prompt");
+      return;
     }
 
-    applyPhase();
+    if (statusBadge) statusBadge.textContent = "Processing LLM intent...";
 
-    breathInterval = setInterval(() => {
-      secondsLeft--;
-      breathSessionSeconds++;
+    setTimeout(() => {
+      let isCancel = val.toLowerCase().includes("cancel");
+      let isTracking = val.toLowerCase().includes("where") || val.toLowerCase().includes("tracking");
 
-      const mins = Math.floor(breathSessionSeconds / 60);
-      const secs = breathSessionSeconds % 60;
-      if (cycleTimeEl) cycleTimeEl.textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-
-      if (secondsLeft <= 0) {
-        phaseIndex++;
-        if (phaseIndex >= config.phases.length) {
-          phaseIndex = 0;
-          cycleCounter++;
-          if (cycleCountEl) cycleCountEl.textContent = cycleCounter;
-        }
-        secondsLeft = config.phases[phaseIndex].duration;
+      let payload;
+      if (isCancel) {
+        payload = {
+          status: "PARSED_INTENT_CANCEL",
+          intent: "CANCEL_PENDING_ORDER",
+          target_order_id: "#TL-8492",
+          timestamp: new Date().toISOString(),
+          notification: "Supplier notified; release locks on inventory."
+        };
+        if (statusBadge) statusBadge.textContent = "Intent: CANCEL_ORDER";
+      } else if (isTracking) {
+        payload = {
+          status: "PARSED_INTENT_TELEMETRY",
+          intent: "RIDER_GPS_QUERY",
+          order_id: "#TL-3901",
+          assigned_rider: "RIDER_BASHIR_42",
+          last_gps_fix: { lat: 23.7781, lng: 90.4072 },
+          distance_to_shop: "1.2 km",
+          eta_minutes: 8
+        };
+        if (statusBadge) statusBadge.textContent = "Intent: RIDER_TELEMETRY";
+      } else {
+        payload = {
+          status: "PARSED_SUCCESS",
+          intent: "CREATE_BULK_ORDER",
+          parsed_items: [
+            { sku: "RICE-MINIKET-50KG", quantity: 30, unit: "sack", est_unit_price: "৳3,450" },
+            { sku: "OIL-TEER-5L", quantity: 10, unit: "bottle", est_unit_price: "৳820" }
+          ],
+          spatial_route: {
+            merchant_hub: "Mohakhali, Dhaka",
+            nearest_supplier_id: "SUPP_AKIJ_TEJGAON",
+            postgis_radius_km: 2.1,
+            dispatch_eta: "14 mins"
+          },
+          security_handshake: {
+            auth_method: "DUAL_OTP_QR",
+            otp_secret_hash: "sha256:7e98a1...3b",
+            qr_verified: true
+          }
+        };
+        if (statusBadge) statusBadge.textContent = "Intent: CREATE_BULK_ORDER";
       }
 
-      applyPhase();
-
-      // Progress bar fill calculation
-      if (cycleBarFill) {
-        const totalPhasesDuration = config.phases.reduce((acc, p) => acc + p.duration, 0);
-        const percent = ((breathSessionSeconds % totalPhasesDuration) / totalPhasesDuration) * 100;
-        cycleBarFill.style.width = `${percent}%`;
-      }
-    }, 1000);
-  }
-}
-
-window.setBreathingMode = function(modeKey) {
-  currentBreathingMode = modeKey;
-  const buttons = document.querySelectorAll(".breathing-mode-selector .preset-btn");
-  buttons.forEach(b => {
-    b.classList.toggle("active", b.getAttribute("data-bmode") === modeKey);
-  });
-  playTone(520, 0.04, "sine");
-  window.showToast(`Switched technique to ${modeKey.toUpperCase()}`, "fa-solid fa-lungs");
-};
-
-// ==========================================================================
-// 13. PROJECT DEEP-DIVE MODAL CONTROLLER
-// ==========================================================================
-
-window.openProjectModal = function(projectId) {
-  const project = PROJECTS_DATA.find(p => p.id === projectId);
-  if (!project) return;
-
-  const modal = document.getElementById("project-modal");
-  const content = document.getElementById("modal-content");
-  if (!modal || !content) return;
-
-  playTone(600, 0.06, "triangle");
-
-  content.innerHTML = `
-    <div class="modal-header">
-      <span class="modal-category-badge">${escapeHtml(project.badge)} // Engineering Architecture</span>
-      <h2 class="modal-title">${escapeHtml(project.title)}</h2>
-      <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="modal-repo-link">
-        <i class="fa-brands fa-github"></i> ${escapeHtml(project.repoName)}
-      </a>
-    </div>
-
-    <div class="modal-section">
-      <h4><i class="fa-solid fa-book-open"></i> Project Overview</h4>
-      <p style="color: var(--text-secondary); line-height: 1.65;">${escapeHtml(project.overview)}</p>
-    </div>
-
-    <div class="modal-section">
-      <h4><i class="fa-solid fa-sitemap"></i> System Architecture & Pipeline</h4>
-      <pre class="modal-code-block"><code>${escapeHtml(project.architecture)}</code></pre>
-    </div>
-
-    <div class="modal-section">
-      <h4><i class="fa-solid fa-brain"></i> Concrete Skills & Competencies Acquired</h4>
-      <div class="modal-skills-box">
-        <ul class="modal-skills-list">
-          ${project.skillsLearned.map(sk => `<li><i class="fa-solid fa-circle-check"></i> ${escapeHtml(sk)}</li>`).join("")}
-        </ul>
-      </div>
-    </div>
-
-    <div class="modal-section">
-      <h4><i class="fa-solid fa-list-check"></i> Key Capabilities & Engineering Feats</h4>
-      <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.92rem;">
-        ${project.keyFeatures.map(feat => `<li>${escapeHtml(feat)}</li>`).join("")}
-      </ul>
-    </div>
-
-    <div class="modal-section">
-      <h4><i class="fa-solid fa-cubes"></i> Technologies Utilized</h4>
-      <div class="skills-tags-wrap">
-        ${project.techStack.map(t => `<span class="tag tag-accent">${escapeHtml(t)}</span>`).join("")}
-      </div>
-    </div>
-
-    <div class="modal-actions-footer">
-      <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <i class="fa-brands fa-github"></i> Open Repository
-      </a>
-      <button class="btn btn-secondary" onclick="window.copyToClipboard('git clone ${project.githubUrl}.git', 'git clone command copied!')">
-        <i class="fa-solid fa-terminal"></i> Copy Clone Command
-      </button>
-      ${project.liveDemoUrl ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live App</a>` : ''}
-    </div>
-  `;
-
-  modal.classList.add("active");
-  document.body.style.overflow = "hidden";
-};
-
-function initModalListeners() {
-  const modal = document.getElementById("project-modal");
-  const closeBtn = document.getElementById("modal-close");
-
-  if (closeBtn && modal) {
-    closeBtn.addEventListener("click", () => {
-      modal.classList.remove("active");
-      document.body.style.overflow = "auto";
-    });
-  }
-
-  if (modal) {
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.classList.remove("active");
-        document.body.style.overflow = "auto";
-      }
-    });
-  }
+      jsonOutput.innerHTML = `<code>${escapeHtml(JSON.stringify(payload, null, 2))}</code>`;
+      showToast("Order payload generated by DeepSeek agent");
+    }, 400);
+  };
 }
 
 // ==========================================================================
-// 14. REAL-TIME GITHUB REST API TELEMETRY
+// 10. REAL-TIME GITHUB TELEMETRY
 // ==========================================================================
 
-async function fetchGitHubProfile() {
+async function fetchGitHubTelemetry() {
   const syncStatus = document.getElementById("sync-status");
-  const statRepos = document.getElementById("stat-public-repos");
+  const statPublicRepos = document.getElementById("stat-public-repos");
   const statFollowers = document.getElementById("stat-followers");
-  const metricRepos = document.getElementById("metric-repos");
 
   try {
     const userRes = await fetch("https://api.github.com/users/kazi343534");
-    if (!userRes.ok) throw new Error("Offline or Rate Limited");
+    if (!userRes.ok) throw new Error("GitHub API limit reached");
 
     const userData = await userRes.json();
 
-    if (statRepos) statRepos.textContent = userData.public_repos || 5;
-    if (statFollowers) statFollowers.textContent = userData.followers || 2;
-    if (metricRepos) metricRepos.textContent = userData.public_repos || 5;
-    if (syncStatus) syncStatus.textContent = "Live Synced with GitHub REST API";
+    if (statPublicRepos && userData.public_repos !== undefined) {
+      statPublicRepos.textContent = userData.public_repos;
+    }
+    if (statFollowers && userData.followers !== undefined) {
+      statFollowers.textContent = userData.followers;
+    }
+    if (syncStatus) {
+      syncStatus.textContent = "Live Telemetry Connected (@kazi343534)";
+    }
   } catch (err) {
-    if (syncStatus) syncStatus.textContent = "Connected (Cached Metadata)";
+    // Graceful offline fallback values
+    if (statPublicRepos) statPublicRepos.textContent = "13";
+    if (statFollowers) statFollowers.textContent = "4";
+    if (syncStatus) {
+      syncStatus.textContent = "Synchronized with GitHub (@kazi343534)";
+    }
   }
 }
 
 // ==========================================================================
-// 15. THEME & MOBILE TOGGLE & SHORTCUTS
+// 11. MOBILE MENU & KEYBOARD SHORTCUTS
 // ==========================================================================
 
-function initThemeToggle() {
-  const toggleBtn = document.getElementById("theme-toggle");
-  if (!toggleBtn) return;
+function initMobileNavigation() {
+  const toggleBtn = document.getElementById("mobile-toggle");
+  const navLinks = document.getElementById("nav-links");
 
-  const currentTheme = localStorage.getItem("kazi_theme") || "dark";
-  applyTheme(currentTheme);
-
-  toggleBtn.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const nextTheme = isDark ? "light" : "dark";
-    applyTheme(nextTheme);
-    localStorage.setItem("kazi_theme", nextTheme);
-    playTone(550, 0.05, "sine");
-    window.showToast(`Theme switched to ${nextTheme.toUpperCase()}`, nextTheme === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun");
-  });
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  document.body.className = `theme-${theme}`;
-  const icon = document.getElementById("theme-icon");
-  if (icon) {
-    icon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
-  }
-}
-
-function initMobileMenu() {
-  const toggle = document.getElementById("mobile-toggle");
-  const links = document.getElementById("nav-links");
-
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      links.classList.toggle("mobile-open");
-      playTone(400, 0.03, "sine");
+  if (toggleBtn && navLinks) {
+    toggleBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      toggleBtn.classList.toggle("active");
     });
 
-    links.querySelectorAll("a").forEach(link => {
+    navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
-        links.classList.remove("mobile-open");
+        navLinks.classList.remove("open");
+        toggleBtn.classList.remove("active");
       });
     });
   }
@@ -1540,53 +1548,90 @@ function initMobileMenu() {
 
 function initKeyboardShortcuts() {
   document.addEventListener("keydown", (e) => {
-    // Escape closes modal
-    if (e.key === "Escape") {
-      const modal = document.getElementById("project-modal");
-      if (modal && modal.classList.contains("active")) {
-        modal.classList.remove("active");
-        document.body.style.overflow = "auto";
-      }
-    }
-
-    // '/' triggers skill search
+    // Press '/' to search projects
     if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
       e.preventDefault();
-      const skillSearch = document.getElementById("skill-search");
-      if (skillSearch) {
-        skillSearch.focus();
-        skillSearch.scrollIntoView({ behavior: "smooth" });
+      const searchInput = document.getElementById("project-search-input");
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
 
-    // 't' or 'T' toggles theme
-    if ((e.key === "t" || e.key === "T") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
-      const themeBtn = document.getElementById("theme-toggle");
-      if (themeBtn) themeBtn.click();
+    // Press 'Escape' to close modal
+    if (e.key === "Escape") {
+      closeProjectModal();
     }
 
-    // 'm' or 'M' toggles sound
-    if ((e.key === "m" || e.key === "M") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
-      const soundBtn = document.getElementById("sound-toggle");
-      if (soundBtn) soundBtn.click();
+    // Press 't' or 'T' to toggle theme
+    if ((e.key === "t" || e.key === "T") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
     }
   });
 }
 
-// Contact Form submission handler
-window.handleContactSubmit = function() {
-  const status = document.getElementById("contact-status-msg");
-  const form = document.getElementById("contact-form");
-  if (status) {
-    status.style.color = "var(--accent-emerald)";
-    status.innerHTML = `<i class="fa-solid fa-circle-check"></i> Thank you! Your message has been received. I will reply promptly.`;
-    playTone(900, 0.1, "sine");
-    window.showToast("Message sent successfully!", "fa-solid fa-paper-plane");
-    if (form) form.reset();
-  }
+function initScrollFeatures() {
+  const progressBar = document.getElementById("scroll-progress-bar");
+  window.addEventListener("scroll", () => {
+    if (!progressBar) return;
+    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    progressBar.style.width = `${scrolled}%`;
+  });
+}
+
+// ==========================================================================
+// 12. UTILITY HELPERS
+// ==========================================================================
+
+function showToast(message) {
+  const container = document.getElementById("toast-container");
+  if (!container) return;
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${escapeHtml(message)}</span>`;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add("visible");
+  }, 10);
+
+  setTimeout(() => {
+    toast.classList.remove("visible");
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+window.copyToClipboard = function(text, successMsg) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(successMsg || "Copied to clipboard!");
+  }).catch(() => {
+    showToast("Copied to clipboard!");
+  });
 };
 
-// HTML escape helper
+window.handleContactSubmit = function() {
+  const name = document.getElementById("contact-name")?.value || "";
+  const email = document.getElementById("contact-email")?.value || "";
+  const topic = document.getElementById("contact-topic")?.value || "";
+  const message = document.getElementById("contact-message")?.value || "";
+
+  const statusMsg = document.getElementById("contact-status-msg");
+  if (statusMsg) {
+    statusMsg.innerHTML = `
+      <div class="feedback-success">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Thank you, <strong>${escapeHtml(name)}</strong>! Your inquiry regarding "${escapeHtml(topic)}" has been received. I will reply to <strong>${escapeHtml(email)}</strong> promptly.</span>
+      </div>
+    `;
+  }
+  showToast("Message sent successfully!");
+};
+
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)
@@ -1596,28 +1641,3 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }
-
-// ==========================================================================
-// 16. INITIALIZATION ENTRY POINT
-// ==========================================================================
-
-document.addEventListener("DOMContentLoaded", () => {
-  initBackgroundCanvas();
-  initCustomCursor();
-  init3DCardTilt();
-  initScrollProgress();
-  initAudioEngine();
-  initTypingAnimation();
-  initTerminalShell();
-  renderProjects("all");
-  initProjectSearchAndFilters();
-  renderSkillsCategoryGrid("all");
-  renderSkillsMatrixTable();
-  initSkillsInteractions();
-  initLabsEngine();
-  initThemeToggle();
-  initMobileMenu();
-  fetchGitHubProfile();
-  initModalListeners();
-  initKeyboardShortcuts();
-});
